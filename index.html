@@ -97,22 +97,22 @@
 
     <!-- Top bar -->
     <header class="bg-white border-b border-surface-3 sticky top-0 z-40">
-        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 min-h-14 py-2 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 min-h-12 sm:min-h-14 py-1.5 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
                 <a href="#" class="flex items-center flex-shrink-0" title="Google Developer Group JIS University">
-                    <img src="assets/gdg-jisu-logo.png" alt="Google Developer Group JIS University" class="h-6 sm:h-7 w-auto object-contain flex-shrink-0">
+                    <img src="assets/gdg-jisu-logo.png" alt="Google Developer Group JIS University" class="h-5 sm:h-7 w-auto object-contain flex-shrink-0">
                 </a>
                 <span class="text-ink-3 text-xs sm:text-sm flex-shrink-0 hidden xs:inline">/</span>
                 <span class="text-ink-2 text-xs sm:text-sm font-medium truncate hidden md:inline">Learn with Communities 2026</span>
                 <span class="text-ink-2 text-xs sm:text-sm font-medium truncate md:hidden">LwC 2026</span>
                 <span class="chip chip-gold text-2xs font-semibold uppercase tracking-wider flex-shrink-0 hidden sm:inline-flex">Concluded</span>
             </div>
-            <div class="flex items-center gap-2.5 sm:gap-5 text-xs sm:text-sm text-ink-2 flex-shrink-0">
+            <div class="flex items-center gap-2 sm:gap-5 text-xs sm:text-sm text-ink-2 flex-shrink-0">
                 <span class="tabular hidden sm:inline">Official: <span id="report-date" class="text-ink-1 font-medium">Nov 27, 2026</span></span>
                 <div class="h-4 w-px bg-surface-3 hidden sm:block"></div>
                 <div class="flex items-center gap-1.5">
                     <span class="dot bg-neutral-400"></span>
-                    <span class="text-ink-1 font-medium text-xs sm:text-sm whitespace-nowrap">Program Closed</span>
+                    <span class="text-ink-1 font-medium text-2xs sm:text-sm whitespace-nowrap">Closed</span>
                 </div>
                 <div class="text-2xs text-ink-3 tabular hidden lg:block">Deadline: Nov 23, 2026</div>
             </div>
@@ -122,33 +122,38 @@
     <!-- Yellow & Black Hazard Caution Strip: Program Ended -->
     <div class="relative bg-yellow-400 text-black border-b border-black shadow-sm overflow-hidden select-none">
         <!-- Top hazard tape line -->
-        <div class="hazard-strip h-2 w-full"></div>
+        <div class="hazard-strip h-1.5 sm:h-2 w-full"></div>
 
-        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-black text-yellow-300 font-black text-2xs uppercase tracking-wider flex-shrink-0 shadow-sm">
-                    <svg class="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
-                    PROGRAM ENDED
-                </span>
-                <span class="text-xs sm:text-sm font-bold text-black tracking-tight sm:tracking-normal">
-                    Campaign has officially ended. No badges completed after deadline will be counted &bull; Final results locked.
-                </span>
-            </div>
-            <div class="flex items-center gap-2 flex-shrink-0 pt-0.5 sm:pt-0">
-                <span class="text-2xs font-extrabold uppercase tracking-wider text-black/80 hidden md:inline">Standings Archived</span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-black text-yellow-300 text-2xs font-bold tracking-wider uppercase font-mono shadow-sm">
-                    🔒 LOCKED &bull; NOV 23
-                </span>
+        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-2 sm:py-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3">
+                <div class="flex items-center justify-between gap-2 w-full sm:w-auto">
+                    <span class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 rounded bg-black text-yellow-300 font-black text-2xs uppercase tracking-wider flex-shrink-0 shadow-sm">
+                        <svg class="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                        PROGRAM ENDED
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black text-yellow-300 text-2xs font-bold tracking-wider uppercase font-mono shadow-sm sm:hidden">
+                        🔒 LOCKED &bull; NOV 23
+                    </span>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-black leading-snug sm:leading-normal">
+                    Campaign has officially ended. Badges completed after deadline will not be counted &bull; Final results locked.
+                </div>
+                <div class="hidden sm:flex items-center gap-2 flex-shrink-0">
+                    <span class="text-2xs font-extrabold uppercase tracking-wider text-black/80 hidden md:inline">Standings Archived</span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-black text-yellow-300 text-2xs font-bold tracking-wider uppercase font-mono shadow-sm">
+                        🔒 LOCKED &bull; NOV 23
+                    </span>
+                </div>
             </div>
         </div>
 
         <!-- Bottom hazard tape line -->
-        <div class="hazard-strip h-2 w-full"></div>
+        <div class="hazard-strip h-1.5 sm:h-2 w-full"></div>
     </div>
 
     <!-- Concluded Notice Banner -->
     <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200/60">
-        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
+        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs text-amber-900">
             <div class="flex items-start sm:items-center gap-1.5 sm:gap-2">
                 <span class="font-semibold flex items-center gap-1 flex-shrink-0">🔒 Notice:</span>
                 <span class="leading-relaxed text-xs">The final report confirms <strong>22 participants completing all 10 Skill Badges</strong> (Milestone 2). Milestone 1 rewards are currently pending verification.</span>
@@ -164,34 +169,34 @@
 
         <!-- Metrics row (Final Outcome Focused) -->
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-surface-3 rounded-lg overflow-hidden border border-surface-3 mb-4 sm:mb-6">
-            <div class="bg-white p-3 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Total Enrolled</div>
-                <div class="text-xl sm:text-2xl font-semibold tabular text-ink-0" id="stat-total">72</div>
+            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Total Enrolled</div>
+                <div class="text-lg sm:text-2xl font-semibold tabular text-ink-0" id="stat-total">72</div>
                 <div class="text-2xs text-ink-3 mt-0.5 truncate">67 Students &middot; 5 Devs</div>
             </div>
-            <div class="bg-white p-3 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Completed 10 Badges</div>
-                <div class="text-xl sm:text-2xl font-semibold tabular text-ok" id="stat-m2">22</div>
+            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Completed 10</div>
+                <div class="text-lg sm:text-2xl font-semibold tabular text-ok" id="stat-m2">22</div>
                 <div class="text-2xs text-ok mt-0.5 font-medium truncate">19 Students + 3 Devs</div>
             </div>
-            <div class="bg-white p-3 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Milestone 2 Status</div>
-                <div class="text-xl sm:text-2xl font-semibold tabular text-ok">22</div>
+            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Milestone 2</div>
+                <div class="text-lg sm:text-2xl font-semibold tabular text-ok">22</div>
                 <div class="text-2xs text-ink-3 mt-0.5 truncate">Confirmed in Report</div>
             </div>
-            <div class="bg-white p-3 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Milestone 1 (5–9)</div>
-                <div class="text-xl sm:text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
+            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Milestone 1 (5–9)</div>
+                <div class="text-lg sm:text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
                 <div class="text-2xs text-warn mt-0.5 font-medium truncate">Pending Verification</div>
             </div>
-            <div class="bg-white p-3 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Codes Redeemed</div>
-                <div class="text-xl sm:text-2xl font-semibold tabular" id="stat-redeemed">36</div>
+            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Codes Redeemed</div>
+                <div class="text-lg sm:text-2xl font-semibold tabular" id="stat-redeemed">36</div>
                 <div class="text-2xs text-ink-3 mt-0.5 truncate">50.0% campus uptake</div>
             </div>
-            <div class="bg-white p-3 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Avg Badges</div>
-                <div class="text-xl sm:text-2xl font-semibold tabular" id="stat-avg">3.35</div>
+            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Avg Badges</div>
+                <div class="text-lg sm:text-2xl font-semibold tabular" id="stat-avg">3.35</div>
                 <div class="text-2xs text-ink-3 mt-0.5 truncate">Final community avg</div>
             </div>
         </div>
