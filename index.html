@@ -105,12 +105,12 @@
     <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200/60">
         <div class="max-w-[1320px] mx-auto px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
             <div class="flex items-center gap-2">
-                <span class="font-semibold flex items-center gap-1">🔒 Program Closed:</span>
-                <span>The campaign deadline (Nov 23, 2026) has passed. No further badges or progress will be counted toward rewards.</span>
+                <span class="font-semibold flex items-center gap-1">🔒 Campaign Concluded:</span>
+                <span>The final email report confirms <strong>22 participants completing all 10 Skill Badges</strong> (Milestone 2). Milestone 1 rewards are currently pending/not counted in the final report.</span>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
-                <span class="chip chip-ok text-2xs font-semibold">22 Milestone 2 Achievers</span>
-                <span class="chip chip-warn text-2xs font-semibold">3 Milestone 1 Achievers</span>
+                <span class="chip chip-ok text-2xs font-semibold">22 Confirmed Completers</span>
+                <span class="chip chip-warn text-2xs font-semibold">Milestone 1: Pending</span>
             </div>
         </div>
     </div>
@@ -125,19 +125,19 @@
                 <div class="text-2xs text-ink-3 mt-0.5">67 Students &middot; 5 Devs</div>
             </div>
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 2 (10/10)</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Completed All 10 Badges</div>
                 <div class="text-2xl font-semibold tabular text-ok" id="stat-m2">22</div>
                 <div class="text-2xs text-ok mt-0.5 font-medium">19 Students + 3 Devs</div>
             </div>
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 1 (5–9)</div>
-                <div class="text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
-                <div class="text-2xs text-warn mt-0.5 font-medium">Qualified for Swag</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 2 Status</div>
+                <div class="text-2xl font-semibold tabular text-ok">22</div>
+                <div class="text-2xs text-ink-3 mt-0.5">Confirmed in Final Report</div>
             </div>
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Total Swag Earners</div>
-                <div class="text-2xl font-semibold tabular text-accent" id="stat-swag">25</div>
-                <div class="text-2xs text-ink-3 mt-0.5">M1 + M2 Achievers</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 1 (5–9)</div>
+                <div class="text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
+                <div class="text-2xs text-warn mt-0.5 font-medium">Status: Pending Verification</div>
             </div>
             <div class="bg-white px-5 py-4">
                 <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Codes Redeemed</div>
@@ -187,9 +187,8 @@
                 </div>
                 <div class="flex items-center gap-1 text-2xs font-medium flex-wrap">
                     <button onclick="filterTable('all')" data-filter="all" class="filter-btn px-2.5 py-1 rounded bg-ink-0 text-white">All (72)</button>
-                    <button onclick="filterTable('m2')" data-filter="m2" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🏆 Milestone 2 (22)</button>
-                    <button onclick="filterTable('m1')" data-filter="m1" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🥈 Milestone 1 (3)</button>
-                    <button onclick="filterTable('swag')" data-filter="swag" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🎁 Swag Earners (25)</button>
+                    <button onclick="filterTable('m2')" data-filter="m2" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🏆 Milestone 2 Confirmed (22)</button>
+                    <button onclick="filterTable('m1')" data-filter="m1" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">⏳ Milestone 1 Pending (3)</button>
                     <div class="w-px h-4 bg-surface-3 mx-1"></div>
                     <button onclick="filterTable('Student')" data-filter="Student" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Students</button>
                     <button onclick="filterTable('Developer')" data-filter="Developer" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Developers</button>
@@ -397,7 +396,7 @@ function renderStatusChart(m2Count, m1Count, total) {
     new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Milestone 2 (10 Badges)', 'Milestone 1 (5–9 Badges)', 'Below Milestone (<5)'],
+            labels: ['Milestone 2 Confirmed (22)', 'Milestone 1 Pending (3)', 'Below Milestone (47)'],
             datasets: [{
                 data: [m2Count, m1Count, unearned],
                 backgroundColor: ['#059669', '#d97706', '#e5e7eb'],
@@ -535,18 +534,18 @@ function renderTable(participants) {
     document.getElementById('leaderboard-body').innerHTML = sorted.map(p => {
         let mLabel = 'Below Milestone';
         let mChip = 'chip-neutral';
-        let rewardTier = 'No Reward';
+        let rewardTier = '—';
         let rewardChip = 'chip-neutral';
 
         if (p.badges_count >= 10) {
-            mLabel = 'Milestone 2 (10/10)';
+            mLabel = 'Milestone 2 (Confirmed)';
             mChip = 'chip-ok font-semibold';
-            rewardTier = '🎁 Full Swag';
+            rewardTier = '🎁 Swag Confirmed';
             rewardChip = 'chip-gold font-semibold';
         } else if (p.badges_count >= 5) {
-            mLabel = 'Milestone 1 (' + p.badges_count + '/10)';
-            mChip = 'chip-warn font-semibold';
-            rewardTier = '🎁 Swag Tier 1';
+            mLabel = 'Milestone 1 (' + p.badges_count + ' Badges)';
+            mChip = 'chip-warn';
+            rewardTier = '⏳ Pending Verification';
             rewardChip = 'chip-warn';
         }
 
@@ -580,7 +579,6 @@ function filterParticipants(list, f) {
     if (f === 'all') return list;
     if (f === 'm2') return list.filter(p => p.badges_count >= 10);
     if (f === 'm1') return list.filter(p => p.badges_count >= 5 && p.badges_count < 10);
-    if (f === 'swag') return list.filter(p => p.badges_count >= 5);
     if (f === 'Student' || f === 'Developer') return list.filter(p => p.track === f);
     return list;
 }
@@ -668,19 +666,19 @@ function showDetail(email) {
     // Milestone & Swag
     let mText = 'Below Milestone (<5 Badges)';
     let mCls = 'chip-neutral';
-    let swagText = 'Not Eligible for Rewards';
+    let swagText = 'Not Counted';
     let swagCls = 'chip-neutral';
 
     if (p.badges_count >= 10) {
-        mText = '🏆 Milestone 2 Achieved (10 Badges)';
+        mText = '🏆 Milestone 2 Confirmed (10/10 Badges)';
         mCls = 'chip-ok font-semibold';
-        swagText = '🎁 Eligible for Full Swag Kit';
+        swagText = '🎁 Swag Rewards Confirmed';
         swagCls = 'chip-gold font-semibold';
     } else if (p.badges_count >= 5) {
-        mText = '🥈 Milestone 1 Achieved (' + p.badges_count + ' Badges)';
-        mCls = 'chip-warn font-semibold';
-        swagText = '🎁 Eligible for Tier 1 Swag';
-        swagCls = 'chip-warn font-semibold';
+        mText = 'Milestone 1 (' + p.badges_count + ' Badges)';
+        mCls = 'chip-warn';
+        swagText = '⏳ Pending Verification (Not in Final Mail)';
+        swagCls = 'chip-warn';
     }
 
     const mEl = document.getElementById('detail-milestone-tier');
