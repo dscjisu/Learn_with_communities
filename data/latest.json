@@ -1,7 +1,7 @@
 {
   "summary": {
-    "report_date": "2026-11-23",
-    "generated_at": "2026-11-23T23:09:03.196457",
+    "report_date": "2026-11-27",
+    "generated_at": "2026-11-30T20:37:43.338951",
     "deadline": "2026-11-23",
     "days_remaining": 0,
     "total_participants": 72,
@@ -32,8 +32,8 @@
       "redeemed_only": 14
     },
     "milestone_counts": {
-      "Milestone 3": 22,
-      "Milestone 2": 3,
+      "Milestone 2": 22,
+      "Milestone 1": 3,
       "No Milestone": 47
     },
     "avg_badges": 3.35
@@ -100,7 +100,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -188,7 +188,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -276,7 +276,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -364,7 +364,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": false,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -452,7 +452,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -540,7 +540,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -628,7 +628,7 @@
       "dev_profile_url": "https://developers.google.com/profile/u/116237773571988869454",
       "dev_profile_status": "All Good",
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": "Gemini Enterprise Agent Ready",
       "badges_count": 10,
       "badges_names": [
@@ -715,7 +715,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -803,7 +803,7 @@
       "dev_profile_url": "https://me.developers.google.com/u/100084357804231768584",
       "dev_profile_status": "Wrong Google Developer Program Profile URL: 404",
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -890,7 +890,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -978,7 +978,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1066,7 +1066,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1154,7 +1154,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1242,7 +1242,7 @@
       "dev_profile_url": "https://developers.google.com/profile/u/100091612782573769001",
       "dev_profile_status": "All Good",
       "access_code_redeemed": false,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": "Gemini Enterprise Agent Ready",
       "badges_count": 10,
       "badges_names": [
@@ -1329,7 +1329,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1417,7 +1417,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1505,7 +1505,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1593,7 +1593,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1681,7 +1681,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1769,7 +1769,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1857,7 +1857,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -1945,7 +1945,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": false,
-      "milestone": "Milestone 3",
+      "milestone": "Milestone 2",
       "gear_badges": null,
       "badges_count": 10,
       "badges_names": [
@@ -2033,7 +2033,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": false,
-      "milestone": "Milestone 2",
+      "milestone": "Milestone 1",
       "gear_badges": null,
       "badges_count": 8,
       "badges_names": [
@@ -2120,7 +2120,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": true,
-      "milestone": "Milestone 2",
+      "milestone": "Milestone 1",
       "gear_badges": null,
       "badges_count": 5,
       "badges_names": [
@@ -2202,7 +2202,7 @@
       "dev_profile_url": null,
       "dev_profile_status": null,
       "access_code_redeemed": false,
-      "milestone": "Milestone 2",
+      "milestone": "Milestone 1",
       "gear_badges": null,
       "badges_count": 5,
       "badges_names": [
