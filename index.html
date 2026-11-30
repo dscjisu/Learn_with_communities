@@ -168,36 +168,26 @@
     <main class="max-w-[1320px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
         <!-- Metrics row (Final Outcome Focused) -->
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-surface-3 rounded-lg overflow-hidden border border-surface-3 mb-4 sm:mb-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-surface-3 rounded-lg overflow-hidden border border-surface-3 mb-4 sm:mb-6">
             <div class="bg-white p-2.5 sm:px-5 sm:py-4">
                 <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Total Enrolled</div>
                 <div class="text-lg sm:text-2xl font-semibold tabular text-ink-0" id="stat-total">72</div>
                 <div class="text-2xs text-ink-3 mt-0.5 truncate">67 Students &middot; 5 Devs</div>
             </div>
             <div class="bg-white p-2.5 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Completed 10</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Completed 10 Badges</div>
                 <div class="text-lg sm:text-2xl font-semibold tabular text-ok" id="stat-m2">22</div>
                 <div class="text-2xs text-ok mt-0.5 font-medium truncate">19 Students + 3 Devs</div>
             </div>
             <div class="bg-white p-2.5 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Milestone 2</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Milestone 2 Confirmed</div>
                 <div class="text-lg sm:text-2xl font-semibold tabular text-ok">22</div>
-                <div class="text-2xs text-ink-3 mt-0.5 truncate">Confirmed in Report</div>
+                <div class="text-2xs text-ink-3 mt-0.5 truncate">Confirmed in Final Report</div>
             </div>
             <div class="bg-white p-2.5 sm:px-5 sm:py-4">
                 <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Milestone 1 (5–9)</div>
                 <div class="text-lg sm:text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
                 <div class="text-2xs text-warn mt-0.5 font-medium truncate">Pending Verification</div>
-            </div>
-            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Codes Redeemed</div>
-                <div class="text-lg sm:text-2xl font-semibold tabular" id="stat-redeemed">36</div>
-                <div class="text-2xs text-ink-3 mt-0.5 truncate">50.0% campus uptake</div>
-            </div>
-            <div class="bg-white p-2.5 sm:px-5 sm:py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 leading-tight">Avg Badges</div>
-                <div class="text-lg sm:text-2xl font-semibold tabular" id="stat-avg">3.35</div>
-                <div class="text-2xs text-ink-3 mt-0.5 truncate">Final community avg</div>
             </div>
         </div>
 
@@ -368,12 +358,9 @@ function render() {
     const swagEarners = m2List.length + m1List.length;
 
     // Metrics
-    document.getElementById('stat-total').textContent = s.total_participants;
-    document.getElementById('stat-m2').textContent = m2List.length;
-    document.getElementById('stat-m1').textContent = m1List.length;
-    document.getElementById('stat-swag').textContent = swagEarners;
-    document.getElementById('stat-redeemed').textContent = s.redeemed_count;
-    document.getElementById('stat-avg').textContent = s.avg_badges;
+    const elTotal = document.getElementById('stat-total'); if (elTotal) elTotal.textContent = s.total_participants;
+    const elM2 = document.getElementById('stat-m2'); if (elM2) elM2.textContent = m2List.length;
+    const elM1 = document.getElementById('stat-m1'); if (elM1) elM1.textContent = m1List.length;
 
     renderBadgeBreakdown(p, DATA.curriculum || []);
     renderTable(p);
