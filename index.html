@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GDGC-JISU1 — Learn with Communities 2026 (Final Results)</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@350;400;450;500;550;600;700&display=swap" rel="stylesheet">
     <script>
@@ -151,30 +150,6 @@
             </div>
         </div>
 
-        <!-- Charts: 3 Compact Columns -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
-            <div class="bg-white border border-surface-3 rounded-lg p-4 flex flex-col justify-between">
-                <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider mb-2">Final Badge Distribution</div>
-                <div class="h-44 relative">
-                    <canvas id="chart-distribution"></canvas>
-                </div>
-            </div>
-            <div class="bg-white border border-surface-3 rounded-lg p-4 flex flex-col justify-between">
-                <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider mb-2">Milestone Breakdown</div>
-                <div class="h-44 relative">
-                    <canvas id="chart-status"></canvas>
-                </div>
-            </div>
-            <div class="bg-white border border-surface-3 rounded-lg p-4 flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-2">
-                    <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider">Campaign Progression</div>
-                    <span class="text-2xs text-ink-3">Complete Timeline</span>
-                </div>
-                <div class="h-44 relative flex items-center justify-center" id="trend-wrapper">
-                    <canvas id="chart-trend"></canvas>
-                </div>
-            </div>
-        </div>
 
         <!-- Search + filters + table -->
         <div class="bg-white border border-surface-3 rounded-lg overflow-hidden">
@@ -337,138 +312,9 @@ function render() {
     document.getElementById('stat-redeemed').textContent = s.redeemed_count;
     document.getElementById('stat-avg').textContent = s.avg_badges;
 
-    // Charts
-    renderDistChart(s.badge_distribution);
-    renderStatusChart(m2List.length, m1List.length, s.total_participants);
     renderBadgeBreakdown(p, DATA.curriculum || []);
     renderTable(p);
     setupSearch(p);
-
-    if (HISTORY && HISTORY.length > 1) {
-        renderTrendChart();
-    } else {
-        const tw = document.getElementById('trend-wrapper');
-        if (tw) tw.innerHTML = '<span class="text-2xs text-ink-3">Timeline recorded</span>';
-    }
-}
-
-// ── Charts ──
-Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-Chart.defaults.font.size = 10;
-Chart.defaults.color = '#9ca3af';
-Chart.defaults.plugins.legend.labels.usePointStyle = true;
-Chart.defaults.plugins.legend.labels.pointStyleWidth = 6;
-
-function renderDistChart(dist) {
-    const ctx = document.getElementById('chart-distribution');
-    const vals = Object.values(dist);
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: Object.keys(dist).map(k => k),
-            datasets: [{
-                data: vals,
-                backgroundColor: vals.map((_, i) => i === 10 ? '#059669' : i >= 5 ? '#d97706' : '#e5e7eb'),
-                borderRadius: 2,
-                borderSkipped: false,
-                barPercentage: 0.65,
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: { callbacks: { title: c => c[0].label + ' badges', label: c => c.raw + ' participants' } }
-            },
-            scales: {
-                y: { beginAtZero: true, ticks: { stepSize: 5, font: { size: 9 } }, grid: { color: '#f3f4f6' }, border: { display: false } },
-                x: { grid: { display: false }, border: { display: false }, ticks: { font: { size: 9 } } }
-            }
-        }
-    });
-}
-
-function renderStatusChart(m2Count, m1Count, total) {
-    const ctx = document.getElementById('chart-status');
-    const unearned = total - (m2Count + m1Count);
-
-    new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            labels: ['Milestone 2 Confirmed (22)', 'Milestone 1 Pending (3)', 'Below Milestone (47)'],
-            datasets: [{
-                data: [m2Count, m1Count, unearned],
-                backgroundColor: ['#059669', '#d97706', '#e5e7eb'],
-                borderWidth: 1.5, borderColor: '#fff',
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '68%',
-            plugins: {
-                legend: { position: 'bottom', labels: { padding: 8, font: { size: 9 } } },
-                tooltip: { callbacks: { label: c => { const pct = ((c.raw/total)*100).toFixed(1); return `${c.label}: ${c.raw} (${pct}%)`; } } }
-            }
-        }
-    });
-}
-
-function renderTrendChart() {
-    const ctx = document.getElementById('chart-trend');
-    if (!ctx) return;
-    
-    const formatDate = d => {
-        try {
-            const parts = d.split('-');
-            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-            return `${parseInt(parts[2])} ${months[parseInt(parts[1])-1]}`;
-        } catch { return d; }
-    };
-
-    new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: HISTORY.map(h => formatDate(h.report_date)),
-            datasets: [
-                {
-                    label: 'Milestone 2 Achievers',
-                    data: HISTORY.map(h => h.completed_count),
-                    borderColor: '#059669',
-                    backgroundColor: 'rgba(5, 150, 105, 0.08)',
-                    fill: true,
-                    tension: 0.25,
-                    borderWidth: 1.5,
-                    pointRadius: 2.5
-                },
-                {
-                    label: 'Avg Badges',
-                    data: HISTORY.map(h => h.avg_badges),
-                    borderColor: '#2563eb',
-                    backgroundColor: 'transparent',
-                    borderDash: [3, 3],
-                    tension: 0.25,
-                    borderWidth: 1.5,
-                    pointRadius: 2.5,
-                    yAxisID: 'y1'
-                },
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { intersect: false, mode: 'index' },
-            plugins: {
-                legend: { position: 'bottom', labels: { padding: 6, font: { size: 9 } } }
-            },
-            scales: {
-                y:  { beginAtZero: true, grid: { color: '#f3f4f6' }, border: { display: false }, ticks: { stepSize: 5, font: { size: 9 } } },
-                y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, border: { display: false }, ticks: { font: { size: 9 } } },
-                x:  { grid: { display: false }, border: { display: false }, ticks: { font: { size: 9 } } }
-            }
-        }
-    });
 }
 
 function renderBadgeBreakdown(participants, curriculum) {
