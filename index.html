@@ -28,8 +28,8 @@
         }
     </script>
     <style>
-        *, *::before, *::after { -webkit-font-smoothing: antialiased; }
-        body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; }
+        *, *::before, *::after { -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+        body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; overflow-x: hidden; }
         .tabular { font-variant-numeric: tabular-nums; }
         .mono { font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', ui-monospace, monospace; font-size: 0.8125rem; }
 
@@ -39,9 +39,16 @@
         ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 
+        /* Hide scrollbar for touch tabs */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Touch momentum scrolling */
+        .touch-scroll { -webkit-overflow-scrolling: touch; }
+
         /* Table */
         .tbl-row { transition: background 120ms ease; }
-        .tbl-row:hover { background: #f9fafb; }
+        .tbl-row:hover, .tbl-row:active { background: #f9fafb; }
         .tbl-row td { border-bottom: 1px solid #f3f4f6; }
 
         /* Chip */
@@ -74,79 +81,80 @@
         .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
     </style>
 </head>
-<body class="bg-surface-1 text-ink-0 min-h-screen">
+<body class="bg-surface-1 text-ink-0 min-h-screen antialiased">
 
     <!-- Top bar -->
     <header class="bg-white border-b border-surface-3 sticky top-0 z-40">
-        <div class="max-w-[1320px] mx-auto px-6 h-14 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-7 h-7 rounded-md bg-accent flex items-center justify-center">
+        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 min-h-14 py-2 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div class="w-7 h-7 rounded-md bg-accent flex items-center justify-center flex-shrink-0">
                     <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
                 </div>
-                <span class="font-semibold text-sm">GDGC-JISU1</span>
-                <span class="text-ink-3 text-sm">/</span>
-                <span class="text-ink-2 text-sm">Learn with Communities 2026</span>
-                <span class="chip chip-gold ml-1 text-2xs font-semibold uppercase tracking-wider">Campaign Concluded</span>
+                <span class="font-semibold text-xs sm:text-sm flex-shrink-0">GDGC-JISU1</span>
+                <span class="text-ink-3 text-xs sm:text-sm flex-shrink-0">/</span>
+                <span class="text-ink-2 text-xs sm:text-sm truncate hidden md:inline">Learn with Communities 2026</span>
+                <span class="text-ink-2 text-xs sm:text-sm truncate md:hidden">LwC 2026</span>
+                <span class="chip chip-gold text-2xs font-semibold uppercase tracking-wider flex-shrink-0 hidden xs:inline-flex">Concluded</span>
             </div>
-            <div class="flex items-center gap-5 text-sm text-ink-2">
-                <span class="tabular">Official Result: <span id="report-date" class="text-ink-1 font-medium">Nov 27, 2026</span></span>
-                <div class="h-4 w-px bg-surface-3"></div>
+            <div class="flex items-center gap-2.5 sm:gap-5 text-xs sm:text-sm text-ink-2 flex-shrink-0">
+                <span class="tabular hidden sm:inline">Official: <span id="report-date" class="text-ink-1 font-medium">Nov 27, 2026</span></span>
+                <div class="h-4 w-px bg-surface-3 hidden sm:block"></div>
                 <div class="flex items-center gap-1.5">
                     <span class="dot bg-neutral-400"></span>
-                    <span class="text-ink-1 font-medium">Program Closed</span>
+                    <span class="text-ink-1 font-medium text-xs sm:text-sm whitespace-nowrap">Program Closed</span>
                 </div>
-                <div class="text-2xs text-ink-3 tabular">Deadline: Nov 23, 2026</div>
+                <div class="text-2xs text-ink-3 tabular hidden lg:block">Deadline: Nov 23, 2026</div>
             </div>
         </div>
     </header>
 
     <!-- Concluded Notice Banner -->
     <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200/60">
-        <div class="max-w-[1320px] mx-auto px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
-            <div class="flex items-center gap-2">
-                <span class="font-semibold flex items-center gap-1">🔒 Campaign Concluded:</span>
-                <span>The final email report confirms <strong>22 participants completing all 10 Skill Badges</strong> (Milestone 2). Milestone 1 rewards are currently pending/not counted in the final report.</span>
+        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
+            <div class="flex items-start sm:items-center gap-1.5 sm:gap-2">
+                <span class="font-semibold flex items-center gap-1 flex-shrink-0">🔒 Notice:</span>
+                <span class="leading-relaxed text-xs">The final report confirms <strong>22 participants completing all 10 Skill Badges</strong> (Milestone 2). Milestone 1 rewards are currently pending verification.</span>
             </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
-                <span class="chip chip-ok text-2xs font-semibold">22 Confirmed Completers</span>
-                <span class="chip chip-warn text-2xs font-semibold">Milestone 1: Pending</span>
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap flex-shrink-0 pt-0.5 sm:pt-0">
+                <span class="chip chip-ok text-2xs font-semibold">22 Confirmed</span>
+                <span class="chip chip-warn text-2xs font-semibold">M1: Pending</span>
             </div>
         </div>
     </div>
 
-    <main class="max-w-[1320px] mx-auto px-6 py-6">
+    <main class="max-w-[1320px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
         <!-- Metrics row (Final Outcome Focused) -->
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-surface-3 rounded-lg overflow-hidden border border-surface-3 mb-6">
-            <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Total Enrolled</div>
-                <div class="text-2xl font-semibold tabular" id="stat-total">72</div>
-                <div class="text-2xs text-ink-3 mt-0.5">67 Students &middot; 5 Devs</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-surface-3 rounded-lg overflow-hidden border border-surface-3 mb-4 sm:mb-6">
+            <div class="bg-white p-3 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Total Enrolled</div>
+                <div class="text-xl sm:text-2xl font-semibold tabular text-ink-0" id="stat-total">72</div>
+                <div class="text-2xs text-ink-3 mt-0.5 truncate">67 Students &middot; 5 Devs</div>
             </div>
-            <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Completed All 10 Badges</div>
-                <div class="text-2xl font-semibold tabular text-ok" id="stat-m2">22</div>
-                <div class="text-2xs text-ok mt-0.5 font-medium">19 Students + 3 Devs</div>
+            <div class="bg-white p-3 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Completed 10 Badges</div>
+                <div class="text-xl sm:text-2xl font-semibold tabular text-ok" id="stat-m2">22</div>
+                <div class="text-2xs text-ok mt-0.5 font-medium truncate">19 Students + 3 Devs</div>
             </div>
-            <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 2 Status</div>
-                <div class="text-2xl font-semibold tabular text-ok">22</div>
-                <div class="text-2xs text-ink-3 mt-0.5">Confirmed in Final Report</div>
+            <div class="bg-white p-3 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Milestone 2 Status</div>
+                <div class="text-xl sm:text-2xl font-semibold tabular text-ok">22</div>
+                <div class="text-2xs text-ink-3 mt-0.5 truncate">Confirmed in Report</div>
             </div>
-            <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 1 (5–9)</div>
-                <div class="text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
-                <div class="text-2xs text-warn mt-0.5 font-medium">Status: Pending Verification</div>
+            <div class="bg-white p-3 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Milestone 1 (5–9)</div>
+                <div class="text-xl sm:text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
+                <div class="text-2xs text-warn mt-0.5 font-medium truncate">Pending Verification</div>
             </div>
-            <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Codes Redeemed</div>
-                <div class="text-2xl font-semibold tabular" id="stat-redeemed">36</div>
-                <div class="text-2xs text-ink-3 mt-0.5">50.0% campus uptake</div>
+            <div class="bg-white p-3 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Codes Redeemed</div>
+                <div class="text-xl sm:text-2xl font-semibold tabular" id="stat-redeemed">36</div>
+                <div class="text-2xs text-ink-3 mt-0.5 truncate">50.0% campus uptake</div>
             </div>
-            <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Avg Badges</div>
-                <div class="text-2xl font-semibold tabular" id="stat-avg">3.35</div>
-                <div class="text-2xs text-ink-3 mt-0.5">Final community average</div>
+            <div class="bg-white p-3 sm:px-5 sm:py-4">
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-0.5 sm:mb-1 truncate">Avg Badges</div>
+                <div class="text-xl sm:text-2xl font-semibold tabular" id="stat-avg">3.35</div>
+                <div class="text-2xs text-ink-3 mt-0.5 truncate">Final community avg</div>
             </div>
         </div>
 
@@ -154,88 +162,100 @@
         <!-- Search + filters + table -->
         <div class="bg-white border border-surface-3 rounded-lg overflow-hidden">
             <!-- Toolbar -->
-            <div class="px-5 py-3 border-b border-surface-2 flex flex-col sm:flex-row sm:items-center gap-3">
-                <div class="search-box flex items-center gap-2 border border-surface-3 rounded-md px-3 py-1.5 flex-1 max-w-sm transition-all">
+            <div class="p-3 sm:px-5 sm:py-3 border-b border-surface-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                <div class="search-box flex items-center gap-2 border border-surface-3 rounded-md px-3 py-2 sm:py-1.5 w-full sm:max-w-xs md:max-w-sm transition-all bg-white">
                     <svg class="w-4 h-4 text-ink-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                    <input id="search-input" type="text" placeholder="Search by participant name or email…"
+                    <input id="search-input" type="text" placeholder="Search participant by name or email…"
                            class="w-full text-sm bg-transparent outline-none placeholder:text-ink-3" autocomplete="off">
                 </div>
-                <div class="flex items-center gap-1 text-2xs font-medium flex-wrap">
-                    <button onclick="filterTable('all')" data-filter="all" class="filter-btn px-2.5 py-1 rounded bg-ink-0 text-white">All (72)</button>
-                    <button onclick="filterTable('m2')" data-filter="m2" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🏆 Milestone 2 Confirmed (22)</button>
-                    <button onclick="filterTable('m1')" data-filter="m1" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">⏳ Milestone 1 Pending (3)</button>
-                    <div class="w-px h-4 bg-surface-3 mx-1"></div>
-                    <button onclick="filterTable('Student')" data-filter="Student" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Students</button>
-                    <button onclick="filterTable('Developer')" data-filter="Developer" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Developers</button>
+                <div class="flex items-center gap-1.5 text-2xs font-medium overflow-x-auto no-scrollbar touch-scroll py-0.5 sm:py-0 w-full sm:w-auto -mx-1 px-1 sm:mx-0 sm:px-0">
+                    <button onclick="filterTable('all')" data-filter="all" class="filter-btn flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded bg-ink-0 text-white shadow-sm">All (72)</button>
+                    <button onclick="filterTable('m2')" data-filter="m2" class="filter-btn flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded text-ink-2 hover:bg-surface-2 bg-surface-1 sm:bg-transparent">🏆 Milestone 2 (22)</button>
+                    <button onclick="filterTable('m1')" data-filter="m1" class="filter-btn flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded text-ink-2 hover:bg-surface-2 bg-surface-1 sm:bg-transparent">⏳ Milestone 1 (3)</button>
+                    <div class="w-px h-4 bg-surface-3 mx-1 flex-shrink-0 hidden sm:block"></div>
+                    <button onclick="filterTable('Student')" data-filter="Student" class="filter-btn flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded text-ink-2 hover:bg-surface-2 bg-surface-1 sm:bg-transparent">Students</button>
+                    <button onclick="filterTable('Developer')" data-filter="Developer" class="filter-btn flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded text-ink-2 hover:bg-surface-2 bg-surface-1 sm:bg-transparent">Developers</button>
                 </div>
-                <div class="text-2xs text-ink-3 tabular ml-auto" id="showing-count"></div>
+                <div class="text-2xs text-ink-3 tabular hidden sm:block ml-auto" id="showing-count"></div>
             </div>
 
             <!-- Search results dropdown -->
-            <div id="search-results" class="hidden border-b border-surface-2 bg-surface-1 max-h-64 overflow-y-auto"></div>
+            <div id="search-results" class="hidden border-b border-surface-2 bg-surface-1 max-h-64 overflow-y-auto touch-scroll"></div>
 
             <!-- Student detail panel -->
             <div id="student-detail" class="hidden border-b border-surface-2 bg-surface-1 fade-in">
-                <div class="px-5 py-5 max-w-3xl">
-                    <div class="flex items-start justify-between mb-4">
-                        <div>
-                            <h2 id="detail-name" class="text-lg font-semibold"></h2>
-                            <p id="detail-email" class="text-sm text-ink-2 mt-0.5"></p>
+                <div class="p-3.5 sm:p-5 max-w-3xl">
+                    <div class="flex items-start justify-between gap-3 mb-3 sm:mb-4">
+                        <div class="min-w-0 flex-1">
+                            <h2 id="detail-name" class="text-base sm:text-lg font-semibold truncate"></h2>
+                            <p id="detail-email" class="text-xs sm:text-sm text-ink-2 mt-0.5 truncate"></p>
                         </div>
-                        <button onclick="closeDetail()" class="text-ink-3 hover:text-ink-1 p-1">
+                        <button onclick="closeDetail()" class="text-ink-3 hover:text-ink-1 p-1.5 sm:p-2 rounded-full hover:bg-surface-2 active:bg-surface-3 transition-colors flex-shrink-0" aria-label="Close detail">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
                         </button>
                     </div>
-                    <div class="flex flex-wrap gap-2 mb-5">
-                        <span id="detail-track" class="chip chip-blue"></span>
-                        <span id="detail-milestone-tier" class="chip"></span>
-                        <span id="detail-swag-status" class="chip"></span>
+                    <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-5">
+                        <span id="detail-track" class="chip chip-blue text-2xs"></span>
+                        <span id="detail-milestone-tier" class="chip text-2xs"></span>
+                        <span id="detail-swag-status" class="chip text-2xs"></span>
                     </div>
                     <!-- Progress -->
-                    <div class="mb-5">
-                        <div class="flex items-baseline justify-between mb-2">
-                            <span class="text-sm text-ink-2">Final Progress</span>
-                            <span class="text-sm tabular"><strong id="detail-badges-count" class="text-ink-0">0</strong><span class="text-ink-3"> / 10 badges</span></span>
+                    <div class="mb-3.5 sm:mb-5">
+                        <div class="flex items-baseline justify-between mb-1.5 sm:mb-2">
+                            <span class="text-xs sm:text-sm text-ink-2 font-medium">Final Progress</span>
+                            <span class="text-xs sm:text-sm tabular"><strong id="detail-badges-count" class="text-ink-0 font-semibold">0</strong><span class="text-ink-3"> / 10 badges</span></span>
                         </div>
                         <div class="pbar">
                             <div id="detail-progress-bar" class="pbar-fill bg-accent" style="width:0%"></div>
                         </div>
                     </div>
                     <!-- Key numbers (Final Standings) -->
-                    <div class="grid grid-cols-3 gap-4 mb-5">
-                        <div>
-                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Badges Earned</div>
-                            <div id="detail-earned" class="text-lg font-semibold tabular mt-0.5">0</div>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-4 mb-3.5 sm:mb-5">
+                        <div class="bg-white p-2.5 sm:p-3 rounded border border-surface-2">
+                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium truncate">Badges</div>
+                            <div id="detail-earned" class="text-base sm:text-lg font-semibold tabular mt-0.5">0</div>
                         </div>
-                        <div>
-                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Milestone Achieved</div>
-                            <div id="detail-milestone" class="text-lg font-semibold tabular mt-0.5">—</div>
+                        <div class="bg-white p-2.5 sm:p-3 rounded border border-surface-2">
+                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium truncate">Milestone</div>
+                            <div id="detail-milestone" class="text-base sm:text-lg font-semibold tabular mt-0.5 truncate">—</div>
                         </div>
-                        <div>
-                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Program Status</div>
-                            <div class="text-lg font-semibold tabular mt-0.5 text-ink-2">Concluded</div>
+                        <div class="bg-white p-2.5 sm:p-3 rounded border border-surface-2">
+                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium truncate">Status</div>
+                            <div class="text-base sm:text-lg font-semibold tabular mt-0.5 text-ink-2 truncate">Concluded</div>
                         </div>
                     </div>
                     <!-- Badges earned -->
                     <div id="detail-badges-list" class="text-sm"></div>
-                    <div class="mt-4 flex items-center gap-4 text-sm">
-                        <a id="detail-profile-link" href="#" target="_blank" class="text-accent hover:text-accent-hover font-medium">View Google Skills Profile &rarr;</a>
-                        <span class="text-ink-3">Final Rank <span id="detail-rank" class="text-ink-1 font-semibold tabular">#1</span> of <span id="detail-total" class="tabular">72</span></span>
+                    <div class="mt-3.5 sm:mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm pt-3 border-t border-surface-2">
+                        <a id="detail-profile-link" href="#" target="_blank" class="text-accent hover:text-accent-hover font-medium inline-flex items-center gap-1">
+                            <span>View Google Cloud Skills Profile</span>
+                            <span>&rarr;</span>
+                        </a>
+                        <span class="text-ink-3 text-xs">Final Rank <span id="detail-rank" class="text-ink-1 font-semibold tabular">#1</span> of <span id="detail-total" class="tabular">72</span></span>
                     </div>
                 </div>
             </div>
 
+            <!-- Mobile touch indicator -->
+            <div class="sm:hidden px-3.5 py-1.5 bg-surface-1 border-b border-surface-2 flex items-center justify-between text-2xs text-ink-3">
+                <span class="flex items-center gap-1 font-medium text-ink-2">
+                    <svg class="w-3.5 h-3.5 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    Tap any row for badge details
+                </span>
+                <span class="text-ink-3">Swipe table &rarr;</span>
+            </div>
+
             <!-- Table -->
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm">
+            <div class="overflow-x-auto touch-scroll">
+                <table class="w-full text-sm min-w-[500px]">
                     <thead>
-                        <tr class="text-left text-2xs font-medium text-ink-3 uppercase tracking-wider border-b border-surface-2">
-                            <th class="px-5 py-2.5 w-12 cursor-pointer hover:text-ink-1" onclick="sortTable('rank')">#</th>
-                            <th class="px-5 py-2.5 cursor-pointer hover:text-ink-1" onclick="sortTable('name')">Name</th>
-                            <th class="px-5 py-2.5 w-24">Track</th>
-                            <th class="px-5 py-2.5 w-24 cursor-pointer hover:text-ink-1" onclick="sortTable('badges')">Badges</th>
-                            <th class="px-5 py-2.5 w-32">Milestone</th>
-                            <th class="px-5 py-2.5 w-28">Reward Tier</th>
+                        <tr class="text-left text-2xs font-medium text-ink-3 uppercase tracking-wider border-b border-surface-2 bg-surface-0">
+                            <th class="px-3 sm:px-5 py-2.5 w-10 sm:w-12 cursor-pointer hover:text-ink-1" onclick="sortTable('rank')">#</th>
+                            <th class="px-3 sm:px-5 py-2.5 cursor-pointer hover:text-ink-1" onclick="sortTable('name')">Name</th>
+                            <th class="px-3 sm:px-5 py-2.5 w-20 sm:w-24">Track</th>
+                            <th class="px-3 sm:px-5 py-2.5 w-20 sm:w-24 cursor-pointer hover:text-ink-1" onclick="sortTable('badges')">Badges</th>
+                            <th class="px-3 sm:px-5 py-2.5 w-28 sm:w-32">Milestone</th>
+                            <th class="px-3 sm:px-5 py-2.5 w-24 sm:w-28">Reward Tier</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboard-body"></tbody>
@@ -244,25 +264,25 @@
         </div>
 
         <!-- Final Lab Completion Summary (10 Required Labs) -->
-        <div class="bg-white border border-surface-3 rounded-lg p-5 mt-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-surface-2">
+        <div class="bg-white border border-surface-3 rounded-lg p-3.5 sm:p-5 mt-4 sm:mt-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-4 pb-3 border-b border-surface-2">
                 <div>
                     <h3 class="text-sm font-semibold text-ink-0">Final Skill Badge Completion Rate (10 Required Labs)</h3>
                     <p class="text-2xs text-ink-2 mt-0.5">Final verified completion statistics recorded at program closing.</p>
                 </div>
-                <div class="flex items-center gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
                     <span class="chip chip-blue tabular text-2xs">10 Target Labs</span>
                     <span class="chip chip-ok tabular text-2xs">Campaign Finished</span>
                 </div>
             </div>
-            <div id="badge-breakdown" class="space-y-2.5"></div>
+            <div id="badge-breakdown" class="space-y-2 sm:space-y-2.5"></div>
         </div>
     </main>
 
-    <footer class="border-t border-surface-3 mt-10">
-        <div class="max-w-[1320px] mx-auto px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-2xs text-ink-3">
-            <span>GDGC-JISU1 &middot; Google Cloud Learn with Communities 2026 &middot; Final Archived Standings</span>
-            <span>Program officially closed on November 23, 2026</span>
+    <footer class="border-t border-surface-3 mt-8 sm:mt-10 bg-white sm:bg-transparent">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-2xs text-ink-3 text-center sm:text-left">
+            <span>GDGC-JISU1 &middot; Google Cloud Learn with Communities 2026</span>
+            <span>Program officially concluded &middot; Final Archived Standings</span>
         </div>
     </footer>
 
@@ -350,17 +370,17 @@ function renderBadgeBreakdown(participants, curriculum) {
 
     const el = document.getElementById('badge-breakdown');
     el.innerHTML = items.map(lab => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-md border border-surface-2 hover:border-surface-3 hover:bg-surface-1 transition-colors">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1 pr-3">
-                <span class="text-2xs tabular text-ink-3 font-semibold w-5 text-right flex-shrink-0">${lab.index}.</span>
-                <span class="text-sm font-medium text-ink-1 truncate" title="${lab.name}">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 sm:p-3 rounded-md border border-surface-2 hover:border-surface-3 hover:bg-surface-1 transition-colors">
+            <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+                <span class="text-2xs tabular text-ink-3 font-semibold w-5 text-right flex-shrink-0 mt-0.5 sm:mt-0">${lab.index}.</span>
+                <span class="text-xs sm:text-sm font-medium text-ink-1 break-words sm:truncate flex-1" title="${lab.name}">
                     ${lab.name}
                 </span>
                 <span class="chip ${lab.credits === 0 ? 'chip-ok' : 'chip-neutral'} text-2xs tabular flex-shrink-0">${lab.credits} cr</span>
             </div>
-            <div class="flex items-center gap-3 flex-shrink-0 sm:w-80 justify-end">
+            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0 sm:w-80 justify-between sm:justify-end pl-7 sm:pl-0">
                 <div class="pbar flex-1 h-1.5"><div class="pbar-fill ${lab.count > 0 ? 'bg-accent' : 'bg-surface-3'}" style="width:${lab.pct}%"></div></div>
-                <span class="text-2xs text-ink-1 tabular font-semibold w-28 text-right flex-shrink-0">${lab.count} / ${total} <span class="text-ink-3 font-normal">(${lab.pct}%)</span></span>
+                <span class="text-2xs text-ink-1 tabular font-semibold w-24 sm:w-28 text-right flex-shrink-0">${lab.count} / ${total} <span class="text-ink-3 font-normal">(${lab.pct}%)</span></span>
                 <a href="${lab.url}" target="_blank" class="chip chip-neutral text-2xs hover:bg-surface-3 flex-shrink-0" title="View Lab Reference">
                     View &rarr;
                 </a>
@@ -373,7 +393,8 @@ function renderBadgeBreakdown(participants, curriculum) {
 function renderTable(participants) {
     const filtered = filterParticipants(participants, currentFilter);
     const sorted = sortParticipants(filtered, currentSort);
-    document.getElementById('showing-count').textContent = sorted.length + ' of ' + participants.length;
+    const countEl = document.getElementById('showing-count');
+    if (countEl) countEl.textContent = sorted.length + ' of ' + participants.length;
     document.getElementById('leaderboard-body').innerHTML = sorted.map(p => {
         let mLabel = 'Below Milestone';
         let mChip = 'chip-neutral';
@@ -392,18 +413,18 @@ function renderTable(participants) {
             rewardChip = 'chip-warn';
         }
 
-        return `<tr class="tbl-row cursor-pointer" onclick="showDetail('${p.email}')">
-            <td class="px-5 py-2.5 tabular text-ink-3 text-sm">${p.rank}</td>
-            <td class="px-5 py-2.5">
-                <div class="font-medium text-ink-0 text-sm">${p.name}</div>
-                <div class="text-2xs text-ink-3">${p.email}</div>
+        return `<tr class="tbl-row cursor-pointer active:bg-surface-2" onclick="showDetail('${p.email}')">
+            <td class="px-3 sm:px-5 py-2.5 tabular text-ink-3 text-xs sm:text-sm font-medium">${p.rank}</td>
+            <td class="px-3 sm:px-5 py-2.5">
+                <div class="font-medium text-ink-0 text-xs sm:text-sm">${p.name}</div>
+                <div class="text-2xs text-ink-3 truncate max-w-[140px] sm:max-w-xs">${p.email}</div>
             </td>
-            <td class="px-5 py-2.5"><span class="chip ${p.track==='Developer'?'chip-blue':'chip-neutral'}">${p.track}</span></td>
-            <td class="px-5 py-2.5">
-                <span class="font-semibold tabular ${p.badges_count>=10?'text-ok':p.badges_count>=5?'text-warn':'text-ink-0'}">${p.badges_count}</span><span class="text-ink-3 text-2xs"> /10</span>
+            <td class="px-3 sm:px-5 py-2.5"><span class="chip ${p.track==='Developer'?'chip-blue':'chip-neutral'} text-2xs">${p.track}</span></td>
+            <td class="px-3 sm:px-5 py-2.5">
+                <span class="font-semibold tabular text-xs sm:text-sm ${p.badges_count>=10?'text-ok':p.badges_count>=5?'text-warn':'text-ink-0'}">${p.badges_count}</span><span class="text-ink-3 text-2xs"> /10</span>
             </td>
-            <td class="px-5 py-2.5"><span class="chip ${mChip}">${mLabel}</span></td>
-            <td class="px-5 py-2.5"><span class="chip ${rewardChip}">${rewardTier}</span></td>
+            <td class="px-3 sm:px-5 py-2.5"><span class="chip ${mChip} text-2xs whitespace-nowrap">${mLabel}</span></td>
+            <td class="px-3 sm:px-5 py-2.5"><span class="chip ${rewardChip} text-2xs whitespace-nowrap">${rewardTier}</span></td>
         </tr>`;
     }).join('');
 }
@@ -420,9 +441,10 @@ function filterParticipants(list, f) {
 function filterTable(f) {
     currentFilter = f;
     document.querySelectorAll('.filter-btn').forEach(b => {
-        b.className = b.dataset.filter === f
-            ? 'filter-btn px-2.5 py-1 rounded bg-ink-0 text-white text-2xs font-medium'
-            : 'filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2 text-2xs font-medium';
+        const active = b.dataset.filter === f;
+        b.className = active
+            ? 'filter-btn flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded bg-ink-0 text-white shadow-sm text-2xs font-medium'
+            : 'filter-btn flex-shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full sm:rounded text-ink-2 hover:bg-surface-2 bg-surface-1 sm:bg-transparent text-2xs font-medium';
     });
     renderTable(DATA.participants);
 }
@@ -455,21 +477,21 @@ function setupSearch(participants) {
         if (q.length < 2) { box.classList.add('hidden'); return; }
         const hits = participants.filter(p => p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q)).slice(0, 6);
         if (!hits.length) {
-            box.innerHTML = '<div class="px-5 py-3 text-sm text-ink-3">No participants found</div>';
+            box.innerHTML = '<div class="px-4 sm:px-5 py-3 text-xs sm:text-sm text-ink-3">No participants found</div>';
         } else {
             box.innerHTML = hits.map(p => {
                 const tier = p.badges_count >= 10 ? 'Milestone 2 (10/10)' : p.badges_count >= 5 ? 'Milestone 1 (' + p.badges_count + '/10)' : 'Below Milestone';
                 const tierCls = p.badges_count >= 10 ? 'chip-ok' : p.badges_count >= 5 ? 'chip-warn' : 'chip-neutral';
                 return `
-                    <div class="px-5 py-2.5 flex items-center justify-between hover:bg-surface-2 cursor-pointer transition-colors"
+                    <div class="px-3.5 sm:px-5 py-2.5 flex items-center justify-between hover:bg-surface-2 active:bg-surface-2 cursor-pointer transition-colors gap-2"
                          onclick="showDetail('${p.email}'); document.getElementById('search-results').classList.add('hidden');">
-                        <div>
-                            <span class="text-sm font-medium text-ink-0">${hl(p.name,q)}</span>
-                            <span class="text-2xs text-ink-3 ml-2">${hl(p.email,q)}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-xs sm:text-sm font-medium text-ink-0 truncate">${hl(p.name,q)}</div>
+                            <div class="text-2xs text-ink-3 truncate">${hl(p.email,q)}</div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-sm tabular font-semibold ${p.badges_count>=10?'text-ok':p.badges_count>=5?'text-warn':'text-ink-0'}">${p.badges_count}/10</span>
-                            <span class="chip ${tierCls} text-2xs">${tier}</span>
+                        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                            <span class="text-xs sm:text-sm tabular font-semibold ${p.badges_count>=10?'text-ok':p.badges_count>=5?'text-warn':'text-ink-0'}">${p.badges_count}/10</span>
+                            <span class="chip ${tierCls} text-2xs hidden xs:inline-flex">${tier}</span>
                         </div>
                     </div>`;
             }).join('');
@@ -551,12 +573,12 @@ function showDetail(email) {
 
     if (compList.length > 0) {
         html += compList.map(c => `
-            <div class="flex items-center justify-between text-xs py-1 px-2.5 rounded bg-emerald-50/60 border border-emerald-100">
-                <div class="flex items-center gap-2 min-w-0 pr-2">
+            <div class="flex items-center justify-between text-xs py-1.5 px-2.5 rounded bg-emerald-50/60 border border-emerald-100 gap-2">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
                     <svg class="w-4 h-4 text-ok flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
                     <span class="font-medium text-emerald-900 truncate">${c.name}</span>
                 </div>
-                <span class="chip chip-ok text-2xs tabular">${c.credits} cr &middot; Verified</span>
+                <span class="chip chip-ok text-2xs tabular flex-shrink-0">${c.credits} cr</span>
             </div>
         `).join('');
     } else {
