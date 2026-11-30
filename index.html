@@ -295,21 +295,6 @@
                 </table>
             </div>
         </div>
-
-        <!-- Final Lab Completion Summary (10 Required Labs) -->
-        <div class="bg-white border border-surface-3 rounded-lg p-3.5 sm:p-5 mt-4 sm:mt-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-4 pb-3 border-b border-surface-2">
-                <div>
-                    <h3 class="text-sm font-semibold text-ink-0">Final Skill Badge Completion Rate (10 Required Labs)</h3>
-                    <p class="text-2xs text-ink-2 mt-0.5">Final verified completion statistics recorded at program closing.</p>
-                </div>
-                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                    <span class="chip chip-blue tabular text-2xs">10 Target Labs</span>
-                    <span class="chip chip-ok tabular text-2xs">Campaign Finished</span>
-                </div>
-            </div>
-            <div id="badge-breakdown" class="space-y-2 sm:space-y-2.5"></div>
-        </div>
     </main>
 
     <footer class="border-t border-surface-3 mt-8 sm:mt-10 bg-white sm:bg-transparent">
@@ -362,64 +347,8 @@ function render() {
     const elM2 = document.getElementById('stat-m2'); if (elM2) elM2.textContent = m2List.length;
     const elM1 = document.getElementById('stat-m1'); if (elM1) elM1.textContent = m1List.length;
 
-    renderBadgeBreakdown(p, DATA.curriculum || []);
     renderTable(p);
     setupSearch(p);
-}
-
-function renderBadgeBreakdown(participants, curriculum) {
-    const defaultCurriculum = [
-        {"name": "The Basics of Google Cloud Compute", "url": "https://www.skills.google/course_templates/754", "credits": 4},
-        {"name": "Configure Service Accounts and IAM Roles for Google Cloud", "url": "https://www.skills.google/course_templates/702", "credits": 4},
-        {"name": "Implement Speech and Language Solutions with Pre-trained APIs", "url": "https://www.skills.google/course_templates/700", "credits": 4},
-        {"name": "Develop AI-Powered Prototypes in Google AI Studio", "url": "https://www.skills.google/course_templates/1426", "credits": 0},
-        {"name": "Analyze Images with the Cloud Vision API", "url": "https://www.skills.google/course_templates/633", "credits": 12},
-        {"name": "Build a Website on Google Cloud", "url": "https://www.skills.google/course_templates/638", "credits": 13},
-        {"name": "Create Your First Gemini Enterprise Application", "url": "https://www.skills.google/course_templates/1586", "credits": 0},
-        {"name": "Store, Process, and Manage Data on Google Cloud - Console", "url": "https://www.skills.google/course_templates/658", "credits": 3},
-        {"name": "Using the Google Cloud Speech API", "url": "https://www.skills.google/course_templates/756", "credits": 4},
-        {"name": "Explore Generative AI in Agent Platform", "url": "https://www.skills.google/course_templates/959", "credits": 16}
-    ];
-
-    const curr = (curriculum && curriculum.length) ? curriculum : defaultCurriculum;
-    const total = participants.length;
-    const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-    const items = curr.map((lab, i) => {
-        const target = norm(lab.name);
-        const count = participants.filter(p => {
-            if (p.completed_curriculum) {
-                return p.completed_curriculum.some(c => norm(c.name) === target);
-            }
-            return (p.badges_names || []).some(b => {
-                const nb = norm(b);
-                return nb.includes(target) || target.includes(nb);
-            });
-        }).length;
-
-        const pct = total > 0 ? ((count / total) * 100).toFixed(1) : "0.0";
-        return { ...lab, index: i + 1, count, pct: Number(pct) };
-    });
-
-    const el = document.getElementById('badge-breakdown');
-    el.innerHTML = items.map(lab => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 sm:p-3 rounded-md border border-surface-2 hover:border-surface-3 hover:bg-surface-1 transition-colors">
-            <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
-                <span class="text-2xs tabular text-ink-3 font-semibold w-5 text-right flex-shrink-0 mt-0.5 sm:mt-0">${lab.index}.</span>
-                <span class="text-xs sm:text-sm font-medium text-ink-1 break-words sm:truncate flex-1" title="${lab.name}">
-                    ${lab.name}
-                </span>
-                <span class="chip ${lab.credits === 0 ? 'chip-ok' : 'chip-neutral'} text-2xs tabular flex-shrink-0">${lab.credits} cr</span>
-            </div>
-            <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0 sm:w-80 justify-between sm:justify-end pl-7 sm:pl-0">
-                <div class="pbar flex-1 h-1.5"><div class="pbar-fill ${lab.count > 0 ? 'bg-accent' : 'bg-surface-3'}" style="width:${lab.pct}%"></div></div>
-                <span class="text-2xs text-ink-1 tabular font-semibold w-24 sm:w-28 text-right flex-shrink-0">${lab.count} / ${total} <span class="text-ink-3 font-normal">(${lab.pct}%)</span></span>
-                <a href="${lab.url}" target="_blank" class="chip chip-neutral text-2xs hover:bg-surface-3 flex-shrink-0" title="View Lab Reference">
-                    View &rarr;
-                </a>
-            </div>
-        </div>
-    `).join('');
 }
 
 // ── Table ──
