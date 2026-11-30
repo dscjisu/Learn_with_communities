@@ -80,6 +80,17 @@
 
         /* Dot indicator */
         .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+        /* Yellow & Black Hazard Caution Stripe */
+        .hazard-strip {
+            background: repeating-linear-gradient(
+                -45deg,
+                #facc15 0px,
+                #facc15 14px,
+                #000000 14px,
+                #000000 28px
+            );
+        }
     </style>
 </head>
 <body class="bg-surface-1 text-ink-0 min-h-screen antialiased">
@@ -107,6 +118,33 @@
             </div>
         </div>
     </header>
+
+    <!-- Yellow & Black Hazard Caution Strip: Program Ended -->
+    <div class="relative bg-yellow-400 text-black border-b border-black shadow-sm overflow-hidden select-none">
+        <!-- Top hazard tape line -->
+        <div class="hazard-strip h-2 w-full"></div>
+
+        <div class="max-w-[1320px] mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-black text-yellow-300 font-black text-2xs uppercase tracking-wider flex-shrink-0 shadow-sm">
+                    <svg class="w-3.5 h-3.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                    PROGRAM ENDED
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-black tracking-tight sm:tracking-normal">
+                    Campaign has officially ended. No badges completed after deadline will be counted &bull; Final results locked.
+                </span>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0 pt-0.5 sm:pt-0">
+                <span class="text-2xs font-extrabold uppercase tracking-wider text-black/80 hidden md:inline">Standings Archived</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-black text-yellow-300 text-2xs font-bold tracking-wider uppercase font-mono shadow-sm">
+                    🔒 LOCKED &bull; NOV 23
+                </span>
+            </div>
+        </div>
+
+        <!-- Bottom hazard tape line -->
+        <div class="hazard-strip h-2 w-full"></div>
+    </div>
 
     <!-- Concluded Notice Banner -->
     <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200/60">
