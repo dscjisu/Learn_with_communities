@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GDGC-JISU1 — Progress Dashboard</title>
+    <title>GDGC-JISU1 — Learn with Communities 2026 (Final Results)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +57,8 @@
         .chip-danger { background: #fef2f2; color: #991b1b; }
         .chip-neutral { background: #f3f4f6; color: #4b5563; }
         .chip-blue { background: #eff6ff; color: #1e40af; }
+        .chip-purple { background: #f5f3ff; color: #5b21b6; }
+        .chip-gold { background: #fef9c3; color: #854d0e; }
 
         /* Search */
         .search-box:focus-within { box-shadow: 0 0 0 2px #2563eb33; border-color: #2563eb; }
@@ -85,67 +87,88 @@
                 <span class="font-semibold text-sm">GDGC-JISU1</span>
                 <span class="text-ink-3 text-sm">/</span>
                 <span class="text-ink-2 text-sm">Learn with Communities 2026</span>
+                <span class="chip chip-gold ml-1 text-2xs font-semibold uppercase tracking-wider">Campaign Concluded</span>
             </div>
             <div class="flex items-center gap-5 text-sm text-ink-2">
-                <span class="tabular">Report: <span id="report-date" class="text-ink-1 font-medium">—</span></span>
+                <span class="tabular">Official Result: <span id="report-date" class="text-ink-1 font-medium">Nov 27, 2026</span></span>
                 <div class="h-4 w-px bg-surface-3"></div>
                 <div class="flex items-center gap-1.5">
-                    <span id="days-left" class="tabular text-ink-0 font-semibold">—</span>
-                    <span>days to deadline</span>
+                    <span class="dot bg-neutral-400"></span>
+                    <span class="text-ink-1 font-medium">Program Closed</span>
                 </div>
-                <div class="text-2xs text-ink-3 tabular">Nov 23, 2026</div>
+                <div class="text-2xs text-ink-3 tabular">Deadline: Nov 23, 2026</div>
             </div>
         </div>
     </header>
 
+    <!-- Concluded Notice Banner -->
+    <div class="bg-gradient-to-r from-amber-50 to-orange-50 border-b border-amber-200/60">
+        <div class="max-w-[1320px] mx-auto px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-amber-900">
+            <div class="flex items-center gap-2">
+                <span class="font-semibold flex items-center gap-1">🔒 Program Closed:</span>
+                <span>The campaign deadline (Nov 23, 2026) has passed. No further badges or progress will be counted toward rewards.</span>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="chip chip-ok text-2xs font-semibold">22 Milestone 2 Achievers</span>
+                <span class="chip chip-warn text-2xs font-semibold">3 Milestone 1 Achievers</span>
+            </div>
+        </div>
+    </div>
+
     <main class="max-w-[1320px] mx-auto px-6 py-6">
 
-        <!-- Metrics row -->
-        <div class="grid grid-cols-3 md:grid-cols-6 gap-px bg-surface-3 rounded-lg overflow-hidden border border-surface-3 mb-6">
+        <!-- Metrics row (Final Outcome Focused) -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-surface-3 rounded-lg overflow-hidden border border-surface-3 mb-6">
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Enrolled</div>
-                <div class="text-2xl font-semibold tabular" id="stat-total">—</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Total Enrolled</div>
+                <div class="text-2xl font-semibold tabular" id="stat-total">72</div>
+                <div class="text-2xs text-ink-3 mt-0.5">67 Students &middot; 5 Devs</div>
             </div>
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Completed</div>
-                <div class="text-2xl font-semibold tabular text-ok" id="stat-completed">—</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 2 (10/10)</div>
+                <div class="text-2xl font-semibold tabular text-ok" id="stat-m2">22</div>
+                <div class="text-2xs text-ok mt-0.5 font-medium">19 Students + 3 Devs</div>
             </div>
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">In Progress</div>
-                <div class="text-2xl font-semibold tabular text-accent" id="stat-in-progress">—</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Milestone 1 (5–9)</div>
+                <div class="text-2xl font-semibold tabular text-warn" id="stat-m1">3</div>
+                <div class="text-2xs text-warn mt-0.5 font-medium">Qualified for Swag</div>
             </div>
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Not Started</div>
-                <div class="text-2xl font-semibold tabular text-ink-2" id="stat-not-started">—</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Total Swag Earners</div>
+                <div class="text-2xl font-semibold tabular text-accent" id="stat-swag">25</div>
+                <div class="text-2xs text-ink-3 mt-0.5">M1 + M2 Achievers</div>
             </div>
             <div class="bg-white px-5 py-4">
-                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Code Redeemed</div>
-                <div class="text-2xl font-semibold tabular" id="stat-redeemed">—</div>
+                <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Codes Redeemed</div>
+                <div class="text-2xl font-semibold tabular" id="stat-redeemed">36</div>
+                <div class="text-2xs text-ink-3 mt-0.5">50.0% campus uptake</div>
             </div>
             <div class="bg-white px-5 py-4">
                 <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1">Avg Badges</div>
-                <div class="text-2xl font-semibold tabular" id="stat-avg">—</div>
+                <div class="text-2xl font-semibold tabular" id="stat-avg">3.35</div>
+                <div class="text-2xs text-ink-3 mt-0.5">Final community average</div>
             </div>
         </div>
 
         <!-- Charts: 3 Compact Columns -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
             <div class="bg-white border border-surface-3 rounded-lg p-4 flex flex-col justify-between">
-                <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider mb-2">Badge distribution</div>
+                <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider mb-2">Final Badge Distribution</div>
                 <div class="h-44 relative">
                     <canvas id="chart-distribution"></canvas>
                 </div>
             </div>
             <div class="bg-white border border-surface-3 rounded-lg p-4 flex flex-col justify-between">
-                <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider mb-2">Participant status</div>
+                <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider mb-2">Milestone Breakdown</div>
                 <div class="h-44 relative">
                     <canvas id="chart-status"></canvas>
                 </div>
             </div>
             <div class="bg-white border border-surface-3 rounded-lg p-4 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
-                    <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider">Progress over time</div>
-                    <span class="text-2xs text-ink-3">Daily trend</span>
+                    <div class="text-xs font-semibold text-ink-1 uppercase tracking-wider">Campaign Progression</div>
+                    <span class="text-2xs text-ink-3">Complete Timeline</span>
                 </div>
                 <div class="h-44 relative flex items-center justify-center" id="trend-wrapper">
                     <canvas id="chart-trend"></canvas>
@@ -159,14 +182,14 @@
             <div class="px-5 py-3 border-b border-surface-2 flex flex-col sm:flex-row sm:items-center gap-3">
                 <div class="search-box flex items-center gap-2 border border-surface-3 rounded-md px-3 py-1.5 flex-1 max-w-sm transition-all">
                     <svg class="w-4 h-4 text-ink-3 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                    <input id="search-input" type="text" placeholder="Search by name or email…"
+                    <input id="search-input" type="text" placeholder="Search by participant name or email…"
                            class="w-full text-sm bg-transparent outline-none placeholder:text-ink-3" autocomplete="off">
                 </div>
-                <div class="flex items-center gap-1 text-2xs font-medium">
-                    <button onclick="filterTable('all')" data-filter="all" class="filter-btn px-2.5 py-1 rounded bg-ink-0 text-white">All</button>
-                    <button onclick="filterTable('completed')" data-filter="completed" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Completed</button>
-                    <button onclick="filterTable('in_progress')" data-filter="in_progress" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">In Progress</button>
-                    <button onclick="filterTable('not_started')" data-filter="not_started" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Not Started</button>
+                <div class="flex items-center gap-1 text-2xs font-medium flex-wrap">
+                    <button onclick="filterTable('all')" data-filter="all" class="filter-btn px-2.5 py-1 rounded bg-ink-0 text-white">All (72)</button>
+                    <button onclick="filterTable('m2')" data-filter="m2" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🏆 Milestone 2 (22)</button>
+                    <button onclick="filterTable('m1')" data-filter="m1" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🥈 Milestone 1 (3)</button>
+                    <button onclick="filterTable('swag')" data-filter="swag" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">🎁 Swag Earners (25)</button>
                     <div class="w-px h-4 bg-surface-3 mx-1"></div>
                     <button onclick="filterTable('Student')" data-filter="Student" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Students</button>
                     <button onclick="filterTable('Developer')" data-filter="Developer" class="filter-btn px-2.5 py-1 rounded text-ink-2 hover:bg-surface-2">Developers</button>
@@ -191,40 +214,40 @@
                     </div>
                     <div class="flex flex-wrap gap-2 mb-5">
                         <span id="detail-track" class="chip chip-blue"></span>
-                        <span id="detail-status" class="chip"></span>
-                        <span id="detail-milestone" class="chip chip-neutral"></span>
+                        <span id="detail-milestone-tier" class="chip"></span>
+                        <span id="detail-swag-status" class="chip"></span>
                         <span id="detail-redeemed" class="chip"></span>
                     </div>
                     <!-- Progress -->
                     <div class="mb-5">
                         <div class="flex items-baseline justify-between mb-2">
-                            <span class="text-sm text-ink-2">Progress</span>
+                            <span class="text-sm text-ink-2">Final Progress</span>
                             <span class="text-sm tabular"><strong id="detail-badges-count" class="text-ink-0">0</strong><span class="text-ink-3"> / 10 badges</span></span>
                         </div>
                         <div class="pbar">
                             <div id="detail-progress-bar" class="pbar-fill bg-accent" style="width:0%"></div>
                         </div>
                     </div>
-                    <!-- Key numbers -->
+                    <!-- Key numbers (Final Standings) -->
                     <div class="grid grid-cols-3 gap-4 mb-5">
                         <div>
-                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Remaining</div>
-                            <div id="detail-remaining" class="text-lg font-semibold tabular mt-0.5">0</div>
+                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Badges Earned</div>
+                            <div id="detail-earned" class="text-lg font-semibold tabular mt-0.5">0</div>
                         </div>
                         <div>
-                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Days Left</div>
-                            <div id="detail-days" class="text-lg font-semibold tabular mt-0.5">0</div>
+                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Milestone Achieved</div>
+                            <div id="detail-milestone" class="text-lg font-semibold tabular mt-0.5">—</div>
                         </div>
                         <div>
-                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Pace Needed</div>
-                            <div id="detail-pace" class="text-lg font-semibold tabular mt-0.5">0</div>
+                            <div class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Program Status</div>
+                            <div class="text-lg font-semibold tabular mt-0.5 text-ink-2">Concluded</div>
                         </div>
                     </div>
                     <!-- Badges earned -->
                     <div id="detail-badges-list" class="text-sm"></div>
                     <div class="mt-4 flex items-center gap-4 text-sm">
-                        <a id="detail-profile-link" href="#" target="_blank" class="text-accent hover:text-accent-hover font-medium">View profile &rarr;</a>
-                        <span class="text-ink-3">Rank <span id="detail-rank" class="text-ink-1 font-semibold tabular">#1</span> of <span id="detail-total" class="tabular">72</span></span>
+                        <a id="detail-profile-link" href="#" target="_blank" class="text-accent hover:text-accent-hover font-medium">View Google Skills Profile &rarr;</a>
+                        <span class="text-ink-3">Final Rank <span id="detail-rank" class="text-ink-1 font-semibold tabular">#1</span> of <span id="detail-total" class="tabular">72</span></span>
                     </div>
                 </div>
             </div>
@@ -237,12 +260,11 @@
                             <th class="px-5 py-2.5 w-12 cursor-pointer hover:text-ink-1" onclick="sortTable('rank')">#</th>
                             <th class="px-5 py-2.5 cursor-pointer hover:text-ink-1" onclick="sortTable('name')">Name</th>
                             <th class="px-5 py-2.5 w-24">Track</th>
-                            <th class="px-5 py-2.5 w-20 cursor-pointer hover:text-ink-1" onclick="sortTable('badges')">Badges</th>
-                            <th class="px-5 py-2.5 w-36">Progress</th>
-                            <th class="px-5 py-2.5 w-28">Milestone</th>
-                            <th class="px-5 py-2.5 w-20">Redeemed</th>
-                            <th class="px-5 py-2.5 w-28">Status</th>
-                            <th class="px-5 py-2.5 w-24 cursor-pointer hover:text-ink-1" onclick="sortTable('pace')">Pace</th>
+                            <th class="px-5 py-2.5 w-24 cursor-pointer hover:text-ink-1" onclick="sortTable('badges')">Badges</th>
+                            <th class="px-5 py-2.5 w-36">Completion</th>
+                            <th class="px-5 py-2.5 w-32">Milestone</th>
+                            <th class="px-5 py-2.5 w-28">Reward Tier</th>
+                            <th class="px-5 py-2.5 w-24 text-center">Code</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboard-body"></tbody>
@@ -250,17 +272,16 @@
             </div>
         </div>
 
-        <!-- Skill badge completion rate (10 Required Labs) -->
+        <!-- Final Lab Completion Summary (10 Required Labs) -->
         <div class="bg-white border border-surface-3 rounded-lg p-5 mt-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-surface-2">
                 <div>
-                    <h3 class="text-sm font-semibold text-ink-0">Skill Badge Completion Rate (10 Required Labs)</h3>
-                    <p class="text-2xs text-ink-2 mt-0.5">Live completion status across all participants exclusively for the official student curriculum &middot; Daily limit: 15 labs/day</p>
+                    <h3 class="text-sm font-semibold text-ink-0">Final Skill Badge Completion Rate (10 Required Labs)</h3>
+                    <p class="text-2xs text-ink-2 mt-0.5">Final verified completion statistics recorded at program closing.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="chip chip-blue tabular text-2xs">10 Target Labs</span>
-                    <span class="chip chip-ok tabular text-2xs">60 Credits Required</span>
-                    <span class="chip chip-neutral tabular text-2xs">200 Credits Allocated</span>
+                    <span class="chip chip-ok tabular text-2xs">Campaign Finished</span>
                 </div>
             </div>
             <div id="badge-breakdown" class="space-y-2.5"></div>
@@ -269,8 +290,8 @@
 
     <footer class="border-t border-surface-3 mt-10">
         <div class="max-w-[1320px] mx-auto px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-2xs text-ink-3">
-            <span>GDGC-JISU1 &middot; Google Cloud Learn with Communities 2026</span>
-            <span>Campaign deadline: November 23, 2026</span>
+            <span>GDGC-JISU1 &middot; Google Cloud Learn with Communities 2026 &middot; Final Archived Standings</span>
+            <span>Program officially closed on November 23, 2026</span>
         </div>
     </footer>
 
@@ -303,23 +324,23 @@ function render() {
 
     // Header
     document.getElementById('report-date').textContent = s.report_date;
-    const dl = document.getElementById('days-left');
-    dl.textContent = s.days_remaining;
-    if (s.days_remaining <= 7) dl.classList.add('text-danger');
+
+    // Milestone counts
+    const m2List = p.filter(x => x.badges_count >= 10);
+    const m1List = p.filter(x => x.badges_count >= 5 && x.badges_count < 10);
+    const swagEarners = m2List.length + m1List.length;
 
     // Metrics
-    const inProgress = p.filter(x => x.badges_count > 0 && x.badges_count < 10).length;
-    const notStarted = p.filter(x => x.badges_count === 0).length;
     document.getElementById('stat-total').textContent = s.total_participants;
-    document.getElementById('stat-completed').textContent = s.completed_count;
-    document.getElementById('stat-in-progress').textContent = inProgress;
-    document.getElementById('stat-not-started').textContent = notStarted;
+    document.getElementById('stat-m2').textContent = m2List.length;
+    document.getElementById('stat-m1').textContent = m1List.length;
+    document.getElementById('stat-swag').textContent = swagEarners;
     document.getElementById('stat-redeemed').textContent = s.redeemed_count;
     document.getElementById('stat-avg').textContent = s.avg_badges;
 
     // Charts
     renderDistChart(s.badge_distribution);
-    renderStatusChart(s.status_counts, s.total_participants);
+    renderStatusChart(m2List.length, m1List.length, s.total_participants);
     renderBadgeBreakdown(p, DATA.curriculum || []);
     renderTable(p);
     setupSearch(p);
@@ -328,7 +349,7 @@ function render() {
         renderTrendChart();
     } else {
         const tw = document.getElementById('trend-wrapper');
-        if (tw) tw.innerHTML = '<span class="text-2xs text-ink-3">Trend will appear after 2+ days</span>';
+        if (tw) tw.innerHTML = '<span class="text-2xs text-ink-3">Timeline recorded</span>';
     }
 }
 
@@ -348,7 +369,7 @@ function renderDistChart(dist) {
             labels: Object.keys(dist).map(k => k),
             datasets: [{
                 data: vals,
-                backgroundColor: vals.map((_, i) => i === 10 ? '#059669' : i === 0 ? '#e5e7eb' : '#2563eb'),
+                backgroundColor: vals.map((_, i) => i === 10 ? '#059669' : i >= 5 ? '#d97706' : '#e5e7eb'),
                 borderRadius: 2,
                 borderSkipped: false,
                 barPercentage: 0.65,
@@ -362,31 +383,24 @@ function renderDistChart(dist) {
                 tooltip: { callbacks: { title: c => c[0].label + ' badges', label: c => c.raw + ' participants' } }
             },
             scales: {
-                y: { beginAtZero: true, ticks: { stepSize: 1, font: { size: 9 } }, grid: { color: '#f3f4f6' }, border: { display: false } },
+                y: { beginAtZero: true, ticks: { stepSize: 5, font: { size: 9 } }, grid: { color: '#f3f4f6' }, border: { display: false } },
                 x: { grid: { display: false }, border: { display: false }, ticks: { font: { size: 9 } } }
             }
         }
     });
 }
 
-function renderStatusChart(counts, total) {
+function renderStatusChart(m2Count, m1Count, total) {
     const ctx = document.getElementById('chart-status');
-    const map = {
-        completed:     { label: 'Completed',      color: '#059669' },
-        ahead:         { label: 'Ahead',           color: '#2563eb' },
-        on_track:      { label: 'On Track',        color: '#d97706' },
-        at_risk:       { label: 'At Risk',         color: '#dc2626' },
-        redeemed_only: { label: 'Redeemed',        color: '#f97316' },
-        not_started:   { label: 'Not started',     color: '#d1d5db' },
-    };
-    const keys = Object.keys(counts);
+    const unearned = total - (m2Count + m1Count);
+
     new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: keys.map(k => map[k]?.label || k),
+            labels: ['Milestone 2 (10 Badges)', 'Milestone 1 (5–9 Badges)', 'Below Milestone (<5)'],
             datasets: [{
-                data: keys.map(k => counts[k]),
-                backgroundColor: keys.map(k => map[k]?.color || '#6b7280'),
+                data: [m2Count, m1Count, unearned],
+                backgroundColor: ['#059669', '#d97706', '#e5e7eb'],
                 borderWidth: 1.5, borderColor: '#fff',
             }]
         },
@@ -420,7 +434,7 @@ function renderTrendChart() {
             labels: HISTORY.map(h => formatDate(h.report_date)),
             datasets: [
                 {
-                    label: 'Completed',
+                    label: 'Milestone 2 Achievers',
                     data: HISTORY.map(h => h.completed_count),
                     borderColor: '#059669',
                     backgroundColor: 'rgba(5, 150, 105, 0.08)',
@@ -450,7 +464,7 @@ function renderTrendChart() {
                 legend: { position: 'bottom', labels: { padding: 6, font: { size: 9 } } }
             },
             scales: {
-                y:  { beginAtZero: true, grid: { color: '#f3f4f6' }, border: { display: false }, ticks: { stepSize: 2, font: { size: 9 } } },
+                y:  { beginAtZero: true, grid: { color: '#f3f4f6' }, border: { display: false }, ticks: { stepSize: 5, font: { size: 9 } } },
                 y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, border: { display: false }, ticks: { font: { size: 9 } } },
                 x:  { grid: { display: false }, border: { display: false }, ticks: { font: { size: 9 } } }
             }
@@ -497,16 +511,16 @@ function renderBadgeBreakdown(participants, curriculum) {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-md border border-surface-2 hover:border-surface-3 hover:bg-surface-1 transition-colors">
             <div class="flex items-center gap-2.5 min-w-0 flex-1 pr-3">
                 <span class="text-2xs tabular text-ink-3 font-semibold w-5 text-right flex-shrink-0">${lab.index}.</span>
-                <a href="${lab.url}" target="_blank" class="text-sm font-medium text-ink-1 hover:text-accent truncate" title="Open ${lab.name}">
+                <span class="text-sm font-medium text-ink-1 truncate" title="${lab.name}">
                     ${lab.name}
-                </a>
+                </span>
                 <span class="chip ${lab.credits === 0 ? 'chip-ok' : 'chip-neutral'} text-2xs tabular flex-shrink-0">${lab.credits} cr</span>
             </div>
             <div class="flex items-center gap-3 flex-shrink-0 sm:w-80 justify-end">
                 <div class="pbar flex-1 h-1.5"><div class="pbar-fill ${lab.count > 0 ? 'bg-accent' : 'bg-surface-3'}" style="width:${lab.pct}%"></div></div>
-                <span class="text-2xs text-ink-1 tabular font-semibold w-24 text-right flex-shrink-0">${lab.count} / ${total} <span class="text-ink-3 font-normal">(${lab.pct}%)</span></span>
-                <a href="${lab.url}" target="_blank" class="chip chip-blue text-2xs hover:bg-blue-100 flex-shrink-0" title="Start lab">
-                    Link &rarr;
+                <span class="text-2xs text-ink-1 tabular font-semibold w-28 text-right flex-shrink-0">${lab.count} / ${total} <span class="text-ink-3 font-normal">(${lab.pct}%)</span></span>
+                <a href="${lab.url}" target="_blank" class="chip chip-neutral text-2xs hover:bg-surface-3 flex-shrink-0" title="View Lab Reference">
+                    View &rarr;
                 </a>
             </div>
         </div>
@@ -519,18 +533,25 @@ function renderTable(participants) {
     const sorted = sortParticipants(filtered, currentSort);
     document.getElementById('showing-count').textContent = sorted.length + ' of ' + participants.length;
     document.getElementById('leaderboard-body').innerHTML = sorted.map(p => {
-        const statusMap = {
-            completed:     { label: 'Completed',  cls: 'chip-ok' },
-            ahead:         { label: 'Ahead',      cls: 'chip-blue' },
-            on_track:      { label: 'On Track',   cls: 'chip-warn' },
-            at_risk:       { label: 'At Risk',    cls: 'chip-danger' },
-            redeemed_only: { label: 'Redeemed',   cls: 'chip-warn' },
-            not_started:   { label: 'Not started',cls: 'chip-neutral' },
-        };
-        const st = statusMap[p.status] || { label: p.status, cls: 'chip-neutral' };
-        const dotColor = p.badges_count >= 10 ? 'bg-ok' : p.badges_count > 0 ? 'bg-accent' : 'bg-ink-4';
-        const paceStr = p.badges_count >= 10 ? '—' : p.pace_needed >= 999 ? '—' : p.pace_needed.toFixed(1) + '/d';
-        const paceColor = p.badges_count >= 10 ? 'text-ink-3' : p.pace_needed > 1.5 ? 'text-danger' : p.pace_needed > 0.8 ? 'text-warn' : 'text-ink-1';
+        let mLabel = 'Below Milestone';
+        let mChip = 'chip-neutral';
+        let rewardTier = 'No Reward';
+        let rewardChip = 'chip-neutral';
+
+        if (p.badges_count >= 10) {
+            mLabel = 'Milestone 2 (10/10)';
+            mChip = 'chip-ok font-semibold';
+            rewardTier = '🎁 Full Swag';
+            rewardChip = 'chip-gold font-semibold';
+        } else if (p.badges_count >= 5) {
+            mLabel = 'Milestone 1 (' + p.badges_count + '/10)';
+            mChip = 'chip-warn font-semibold';
+            rewardTier = '🎁 Swag Tier 1';
+            rewardChip = 'chip-warn';
+        }
+
+        const dotColor = p.badges_count >= 10 ? 'bg-ok' : p.badges_count >= 5 ? 'bg-amber-500' : p.badges_count > 0 ? 'bg-accent' : 'bg-ink-4';
+
         return `<tr class="tbl-row cursor-pointer" onclick="showDetail('${p.email}')">
             <td class="px-5 py-2.5 tabular text-ink-3 text-sm">${p.rank}</td>
             <td class="px-5 py-2.5">
@@ -539,7 +560,7 @@ function renderTable(participants) {
             </td>
             <td class="px-5 py-2.5"><span class="chip ${p.track==='Developer'?'chip-blue':'chip-neutral'}">${p.track}</span></td>
             <td class="px-5 py-2.5">
-                <span class="font-semibold tabular">${p.badges_count}</span><span class="text-ink-3 text-2xs"> /10</span>
+                <span class="font-semibold tabular ${p.badges_count>=10?'text-ok':p.badges_count>=5?'text-warn':'text-ink-0'}">${p.badges_count}</span><span class="text-ink-3 text-2xs"> /10</span>
             </td>
             <td class="px-5 py-2.5">
                 <div class="flex items-center gap-2">
@@ -547,10 +568,9 @@ function renderTable(participants) {
                     <span class="text-2xs text-ink-3 tabular w-8 text-right">${p.completion_pct}%</span>
                 </div>
             </td>
-            <td class="px-5 py-2.5 text-2xs text-ink-2">${p.milestone === 'No Milestone' ? '—' : p.milestone}</td>
-            <td class="px-5 py-2.5 text-center"><span class="dot ${p.access_code_redeemed ? 'bg-ok' : 'bg-ink-4'}"></span></td>
-            <td class="px-5 py-2.5"><span class="chip ${st.cls}">${st.label}</span></td>
-            <td class="px-5 py-2.5 tabular text-sm ${paceColor}">${paceStr}</td>
+            <td class="px-5 py-2.5"><span class="chip ${mChip}">${mLabel}</span></td>
+            <td class="px-5 py-2.5"><span class="chip ${rewardChip}">${rewardTier}</span></td>
+            <td class="px-5 py-2.5 text-center"><span class="dot ${p.access_code_redeemed ? 'bg-ok' : 'bg-ink-4'}" title="${p.access_code_redeemed ? 'Code Redeemed' : 'Code Not Redeemed'}"></span></td>
         </tr>`;
     }).join('');
 }
@@ -558,9 +578,9 @@ function renderTable(participants) {
 // ── Filter & Sort ──
 function filterParticipants(list, f) {
     if (f === 'all') return list;
-    if (f === 'completed') return list.filter(p => p.badges_count >= 10);
-    if (f === 'in_progress') return list.filter(p => p.badges_count > 0 && p.badges_count < 10);
-    if (f === 'not_started') return list.filter(p => p.badges_count === 0);
+    if (f === 'm2') return list.filter(p => p.badges_count >= 10);
+    if (f === 'm1') return list.filter(p => p.badges_count >= 5 && p.badges_count < 10);
+    if (f === 'swag') return list.filter(p => p.badges_count >= 5);
     if (f === 'Student' || f === 'Developer') return list.filter(p => p.track === f);
     return list;
 }
@@ -581,7 +601,6 @@ function sortParticipants(list, s) {
         if (s.key === 'rank') { va = a.rank; vb = b.rank; }
         else if (s.key === 'name') { va = a.name.toLowerCase(); vb = b.name.toLowerCase(); }
         else if (s.key === 'badges') { va = a.badges_count; vb = b.badges_count; }
-        else if (s.key === 'pace') { va = a.pace_needed; vb = b.pace_needed; }
         else { va = a[s.key]; vb = b[s.key]; }
         if (va < vb) return s.asc ? -1 : 1;
         if (va > vb) return s.asc ? 1 : -1;
@@ -604,20 +623,24 @@ function setupSearch(participants) {
         if (q.length < 2) { box.classList.add('hidden'); return; }
         const hits = participants.filter(p => p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q)).slice(0, 6);
         if (!hits.length) {
-            box.innerHTML = '<div class="px-5 py-3 text-sm text-ink-3">No results</div>';
+            box.innerHTML = '<div class="px-5 py-3 text-sm text-ink-3">No participants found</div>';
         } else {
-            box.innerHTML = hits.map(p => `
-                <div class="px-5 py-2.5 flex items-center justify-between hover:bg-surface-2 cursor-pointer transition-colors"
-                     onclick="showDetail('${p.email}'); document.getElementById('search-results').classList.add('hidden');">
-                    <div>
-                        <span class="text-sm font-medium text-ink-0">${hl(p.name,q)}</span>
-                        <span class="text-2xs text-ink-3 ml-2">${hl(p.email,q)}</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-sm tabular font-medium">${p.badges_count}/10</span>
-                        <span class="chip ${p.badges_count>=10?'chip-ok':p.badges_count>0?'chip-blue':'chip-neutral'} text-2xs">${p.badges_count>=10?'Done':p.badges_count>0?'In progress':'Not started'}</span>
-                    </div>
-                </div>`).join('');
+            box.innerHTML = hits.map(p => {
+                const tier = p.badges_count >= 10 ? 'Milestone 2 (10/10)' : p.badges_count >= 5 ? 'Milestone 1 (' + p.badges_count + '/10)' : 'Below Milestone';
+                const tierCls = p.badges_count >= 10 ? 'chip-ok' : p.badges_count >= 5 ? 'chip-warn' : 'chip-neutral';
+                return `
+                    <div class="px-5 py-2.5 flex items-center justify-between hover:bg-surface-2 cursor-pointer transition-colors"
+                         onclick="showDetail('${p.email}'); document.getElementById('search-results').classList.add('hidden');">
+                        <div>
+                            <span class="text-sm font-medium text-ink-0">${hl(p.name,q)}</span>
+                            <span class="text-2xs text-ink-3 ml-2">${hl(p.email,q)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm tabular font-semibold ${p.badges_count>=10?'text-ok':p.badges_count>=5?'text-warn':'text-ink-0'}">${p.badges_count}/10</span>
+                            <span class="chip ${tierCls} text-2xs">${tier}</span>
+                        </div>
+                    </div>`;
+            }).join('');
         }
         box.classList.remove('hidden');
     });
@@ -640,82 +663,76 @@ function showDetail(email) {
 
     document.getElementById('detail-name').textContent = p.name;
     document.getElementById('detail-email').textContent = p.email;
-    document.getElementById('detail-track').textContent = p.track;
+    document.getElementById('detail-track').textContent = p.track + ' Track';
 
-    const stMap = {
-        completed: ['Completed','chip-ok'], ahead: ['Ahead','chip-blue'],
-        on_track: ['On Track','chip-warn'], at_risk: ['At Risk','chip-danger'],
-        redeemed_only: ['Redeemed only','chip-warn'], not_started: ['Not started','chip-neutral']
-    };
-    const [stLabel, stCls] = stMap[p.status] || [p.status, 'chip-neutral'];
-    const stEl = document.getElementById('detail-status');
-    stEl.textContent = stLabel; stEl.className = 'chip ' + stCls;
+    // Milestone & Swag
+    let mText = 'Below Milestone (<5 Badges)';
+    let mCls = 'chip-neutral';
+    let swagText = 'Not Eligible for Rewards';
+    let swagCls = 'chip-neutral';
 
-    document.getElementById('detail-milestone').textContent = p.milestone === 'No Milestone' ? 'No milestone' : p.milestone;
+    if (p.badges_count >= 10) {
+        mText = '🏆 Milestone 2 Achieved (10 Badges)';
+        mCls = 'chip-ok font-semibold';
+        swagText = '🎁 Eligible for Full Swag Kit';
+        swagCls = 'chip-gold font-semibold';
+    } else if (p.badges_count >= 5) {
+        mText = '🥈 Milestone 1 Achieved (' + p.badges_count + ' Badges)';
+        mCls = 'chip-warn font-semibold';
+        swagText = '🎁 Eligible for Tier 1 Swag';
+        swagCls = 'chip-warn font-semibold';
+    }
+
+    const mEl = document.getElementById('detail-milestone-tier');
+    mEl.textContent = mText;
+    mEl.className = 'chip ' + mCls;
+
+    const sEl = document.getElementById('detail-swag-status');
+    sEl.textContent = swagText;
+    sEl.className = 'chip ' + swagCls;
+
     document.getElementById('detail-badges-count').textContent = p.badges_count;
     document.getElementById('detail-progress-bar').style.width = p.completion_pct + '%';
-    document.getElementById('detail-remaining').textContent = p.badges_remaining;
-    document.getElementById('detail-days').textContent = p.days_remaining;
-    document.getElementById('detail-pace').textContent = p.badges_count >= 10 ? 'Done' : p.pace_needed >= 999 ? '—' : p.pace_needed.toFixed(2) + '/day';
+    document.getElementById('detail-earned').textContent = p.badges_count + ' / 10';
+    document.getElementById('detail-milestone').textContent = p.badges_count >= 10 ? 'Milestone 2' : p.badges_count >= 5 ? 'Milestone 1' : 'None';
     document.getElementById('detail-rank').textContent = '#' + p.rank;
     document.getElementById('detail-total').textContent = DATA.summary.total_participants;
 
     const rEl = document.getElementById('detail-redeemed');
-    rEl.textContent = p.access_code_redeemed ? 'Code redeemed' : 'Code not redeemed';
+    rEl.textContent = p.access_code_redeemed ? 'Access Code Redeemed' : 'Code Not Redeemed';
     rEl.className = 'chip ' + (p.access_code_redeemed ? 'chip-ok' : 'chip-neutral');
 
     document.getElementById('detail-profile-link').href = p.profile_url;
 
     const bl = document.getElementById('detail-badges-list');
-    
-    // Check if we have student curriculum breakdown
     const compList = p.completed_curriculum || [];
-    const pendList = p.pending_curriculum || [];
-    const crSpent = p.credits_spent !== undefined ? p.credits_spent : 0;
-    const crNeeded = p.credits_needed !== undefined ? p.credits_needed : 0;
 
     let html = `
         <div class="flex items-center justify-between mb-2">
-            <span class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Curriculum Status & Required Labs</span>
-            <span class="text-2xs text-ink-2 tabular">Credits spent: <strong class="text-ink-0">${crSpent}</strong> &middot; Needed: <strong class="text-accent">${crNeeded}</strong> / 200</span>
+            <span class="text-2xs text-ink-3 uppercase tracking-wider font-medium">Verified Earned Badges (${p.badges_count})</span>
+            <span class="text-2xs text-ink-3 tabular">Official closing count</span>
         </div>
         <div class="space-y-1.5 mb-3">
     `;
 
-    // Render Completed
     if (compList.length > 0) {
         html += compList.map(c => `
-            <div class="flex items-center justify-between text-xs py-1 px-2 rounded bg-emerald-50/60 border border-emerald-100">
+            <div class="flex items-center justify-between text-xs py-1 px-2.5 rounded bg-emerald-50/60 border border-emerald-100">
                 <div class="flex items-center gap-2 min-w-0 pr-2">
                     <svg class="w-4 h-4 text-ok flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                    <a href="${c.url}" target="_blank" class="font-medium text-emerald-900 hover:underline truncate">${c.name}</a>
+                    <span class="font-medium text-emerald-900 truncate">${c.name}</span>
                 </div>
-                <span class="chip chip-ok text-2xs tabular">${c.credits} cr &middot; Completed</span>
+                <span class="chip chip-ok text-2xs tabular">${c.credits} cr &middot; Verified</span>
             </div>
         `).join('');
-    }
-
-    // Render Pending
-    if (pendList.length > 0) {
-        html += pendList.map(c => `
-            <div class="flex items-center justify-between text-xs py-1 px-2 rounded bg-surface-1 border border-surface-2 hover:border-accent/40 transition-colors">
-                <div class="flex items-center gap-2 min-w-0 pr-2">
-                    <span class="w-3.5 h-3.5 rounded-full border border-ink-3 inline-block flex-shrink-0"></span>
-                    <a href="${c.url}" target="_blank" class="text-ink-1 hover:text-accent font-medium truncate">${c.name}</a>
-                </div>
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <span class="text-2xs text-ink-3 tabular">${c.credits} cr</span>
-                    <a href="${c.url}" target="_blank" class="chip chip-blue text-2xs">Start lab &rarr;</a>
-                </div>
-            </div>
-        `).join('');
+    } else {
+        html += `<p class="text-sm text-ink-3 italic py-1">No badges verified at campaign deadline.</p>`;
     }
 
     html += `</div>`;
 
-    // If developer track has additional badges not in student curriculum
     if (p.badges_names && p.badges_names.length > compList.length) {
-        html += `<div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1 mt-3">Other badges completed</div>
+        html += `<div class="text-2xs text-ink-3 uppercase tracking-wider font-medium mb-1 mt-3">Additional Badges Completed</div>
                  <div class="flex flex-wrap gap-1">` +
                  p.badges_names.filter(b => !compList.some(c => c.name.toLowerCase().includes(b.toLowerCase()) || b.toLowerCase().includes(c.name.toLowerCase())))
                  .map(b => `<span class="chip chip-neutral text-2xs">${b}</span>`).join('') +
