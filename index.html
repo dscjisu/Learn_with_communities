@@ -190,7 +190,6 @@
                         <span id="detail-track" class="chip chip-blue"></span>
                         <span id="detail-milestone-tier" class="chip"></span>
                         <span id="detail-swag-status" class="chip"></span>
-                        <span id="detail-redeemed" class="chip"></span>
                     </div>
                     <!-- Progress -->
                     <div class="mb-5">
@@ -235,10 +234,8 @@
                             <th class="px-5 py-2.5 cursor-pointer hover:text-ink-1" onclick="sortTable('name')">Name</th>
                             <th class="px-5 py-2.5 w-24">Track</th>
                             <th class="px-5 py-2.5 w-24 cursor-pointer hover:text-ink-1" onclick="sortTable('badges')">Badges</th>
-                            <th class="px-5 py-2.5 w-36">Completion</th>
                             <th class="px-5 py-2.5 w-32">Milestone</th>
                             <th class="px-5 py-2.5 w-28">Reward Tier</th>
-                            <th class="px-5 py-2.5 w-24 text-center">Code</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboard-body"></tbody>
@@ -395,8 +392,6 @@ function renderTable(participants) {
             rewardChip = 'chip-warn';
         }
 
-        const dotColor = p.badges_count >= 10 ? 'bg-ok' : p.badges_count >= 5 ? 'bg-amber-500' : p.badges_count > 0 ? 'bg-accent' : 'bg-ink-4';
-
         return `<tr class="tbl-row cursor-pointer" onclick="showDetail('${p.email}')">
             <td class="px-5 py-2.5 tabular text-ink-3 text-sm">${p.rank}</td>
             <td class="px-5 py-2.5">
@@ -407,15 +402,8 @@ function renderTable(participants) {
             <td class="px-5 py-2.5">
                 <span class="font-semibold tabular ${p.badges_count>=10?'text-ok':p.badges_count>=5?'text-warn':'text-ink-0'}">${p.badges_count}</span><span class="text-ink-3 text-2xs"> /10</span>
             </td>
-            <td class="px-5 py-2.5">
-                <div class="flex items-center gap-2">
-                    <div class="pbar flex-1"><div class="pbar-fill ${dotColor}" style="width:${p.completion_pct}%"></div></div>
-                    <span class="text-2xs text-ink-3 tabular w-8 text-right">${p.completion_pct}%</span>
-                </div>
-            </td>
             <td class="px-5 py-2.5"><span class="chip ${mChip}">${mLabel}</span></td>
             <td class="px-5 py-2.5"><span class="chip ${rewardChip}">${rewardTier}</span></td>
-            <td class="px-5 py-2.5 text-center"><span class="dot ${p.access_code_redeemed ? 'bg-ok' : 'bg-ink-4'}" title="${p.access_code_redeemed ? 'Code Redeemed' : 'Code Not Redeemed'}"></span></td>
         </tr>`;
     }).join('');
 }
@@ -543,8 +531,10 @@ function showDetail(email) {
     document.getElementById('detail-total').textContent = DATA.summary.total_participants;
 
     const rEl = document.getElementById('detail-redeemed');
-    rEl.textContent = p.access_code_redeemed ? 'Access Code Redeemed' : 'Code Not Redeemed';
-    rEl.className = 'chip ' + (p.access_code_redeemed ? 'chip-ok' : 'chip-neutral');
+    if (rEl) {
+        rEl.textContent = p.access_code_redeemed ? 'Access Code Redeemed' : 'Code Not Redeemed';
+        rEl.className = 'chip ' + (p.access_code_redeemed ? 'chip-ok' : 'chip-neutral');
+    }
 
     document.getElementById('detail-profile-link').href = p.profile_url;
 
