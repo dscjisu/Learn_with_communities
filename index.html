@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GDGC-JISU1 — Learn with Communities 2026 (Final Results)</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@350;400;450;500;550;600;700&display=swap" rel="stylesheet">
@@ -87,14 +88,13 @@
     <header class="bg-white border-b border-surface-3 sticky top-0 z-40">
         <div class="max-w-[1320px] mx-auto px-3 sm:px-6 min-h-14 py-2 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
             <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-                <div class="w-7 h-7 rounded-md bg-accent flex items-center justify-center flex-shrink-0">
-                    <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
-                </div>
-                <span class="font-semibold text-xs sm:text-sm flex-shrink-0">GDGC-JISU1</span>
-                <span class="text-ink-3 text-xs sm:text-sm flex-shrink-0">/</span>
-                <span class="text-ink-2 text-xs sm:text-sm truncate hidden md:inline">Learn with Communities 2026</span>
-                <span class="text-ink-2 text-xs sm:text-sm truncate md:hidden">LwC 2026</span>
-                <span class="chip chip-gold text-2xs font-semibold uppercase tracking-wider flex-shrink-0 hidden xs:inline-flex">Concluded</span>
+                <a href="#" class="flex items-center flex-shrink-0" title="Google Developer Group JIS University">
+                    <img src="assets/gdg-jisu-logo.png" alt="Google Developer Group JIS University" class="h-6 sm:h-7 w-auto object-contain flex-shrink-0">
+                </a>
+                <span class="text-ink-3 text-xs sm:text-sm flex-shrink-0 hidden xs:inline">/</span>
+                <span class="text-ink-2 text-xs sm:text-sm font-medium truncate hidden md:inline">Learn with Communities 2026</span>
+                <span class="text-ink-2 text-xs sm:text-sm font-medium truncate md:hidden">LwC 2026</span>
+                <span class="chip chip-gold text-2xs font-semibold uppercase tracking-wider flex-shrink-0 hidden sm:inline-flex">Concluded</span>
             </div>
             <div class="flex items-center gap-2.5 sm:gap-5 text-xs sm:text-sm text-ink-2 flex-shrink-0">
                 <span class="tabular hidden sm:inline">Official: <span id="report-date" class="text-ink-1 font-medium">Nov 27, 2026</span></span>
@@ -280,8 +280,11 @@
     </main>
 
     <footer class="border-t border-surface-3 mt-8 sm:mt-10 bg-white sm:bg-transparent">
-        <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-2xs text-ink-3 text-center sm:text-left">
-            <span>GDGC-JISU1 &middot; Google Cloud Learn with Communities 2026</span>
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-2xs text-ink-3 text-center sm:text-left">
+            <div class="flex items-center justify-center sm:justify-start gap-2.5">
+                <img src="assets/gdg-jisu-logo.png" alt="GDG JIS University" class="h-4 sm:h-5 w-auto object-contain opacity-85">
+                <span>&middot; Google Cloud Learn with Communities 2026</span>
+            </div>
             <span>Program officially concluded &middot; Final Archived Standings</span>
         </div>
     </footer>
